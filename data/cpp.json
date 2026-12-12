@@ -1,0 +1,206 @@
+[
+  {
+    "id": "cpp-1",
+    "unit": "Unit 2: OOP, Constructors & Polymorphism",
+    "topic": "Pure Virtual Functions, Abstract Classes & Virtual Destructors",
+    "type": "why",
+    "question": "Why should a polymorphic base class in C++ almost always declare its destructor as `virtual`?",
+    "code": "Base* obj = new Derived();\ndelete obj;",
+    "diagram": null,
+    "options": [
+      "Without a virtual destructor, `delete obj` invokes only `~Base()`, skipping `~Derived()` and causing undefined behavior / leaks",
+      "Without a virtual destructor, `Derived` cannot allocate heap memory",
+      "A non-virtual destructor prevents `Base` from having any virtual methods",
+      "Virtual destructors automatically convert raw pointers into `std::unique_ptr`"
+    ],
+    "answerIndex": 0,
+    "explanation": "Deleting a derived object through a base class pointer when the base destructor is non-virtual is undefined behavior in C++ — typically `~Derived()` never runs, leaking any resources owned by `Derived`."
+  },
+  {
+    "id": "cpp-2",
+    "unit": "Unit 2: OOP, Constructors & Polymorphism",
+    "topic": "Diamond Problem & Virtual Inheritance",
+    "type": "diagram",
+    "question": "In the C++ diamond inheritance hierarchy below, how does `virtual` inheritance (`class B : virtual public A` and `class C : virtual public A`) resolve ambiguity when accessing `d.value`?",
+    "code": null,
+    "diagram": "<svg viewBox='0 0 420 205' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Diamond inheritance diagram A inherited by B and C, both inherited by D'><defs><marker id='arr-cpp' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#475569'/></marker></defs><rect x='150' y='12' width='120' height='40' rx='8' fill='#EFF6FF' stroke='#2563EB' stroke-width='2.2'/><text x='210' y='37' text-anchor='middle' font-size='14' font-weight='700' fill='#1E3A8A'>A (int value)</text><rect x='46' y='84' width='112' height='38' rx='8' fill='#FEF3C7' stroke='#D97706' stroke-width='2'/><text x='102' y='108' text-anchor='middle' font-size='14' font-weight='700' fill='#92400E'>B : virtual A</text><rect x='262' y='84' width='112' height='38' rx='8' fill='#FEF3C7' stroke='#D97706' stroke-width='2'/><text x='318' y='108' text-anchor='middle' font-size='14' font-weight='700' fill='#92400E'>C : virtual A</text><rect x='150' y='154' width='120' height='40' rx='8' fill='#ECFDF5' stroke='#059669' stroke-width='2.2'/><text x='210' y='179' text-anchor='middle' font-size='14' font-weight='700' fill='#065F46'>D : B, C</text><line x1='115' y1='84' x2='178' y2='54' stroke='#475569' stroke-width='2' marker-end='url(#arr-cpp)'/><line x1='305' y1='84' x2='242' y2='54' stroke='#475569' stroke-width='2' marker-end='url(#arr-cpp)'/><line x1='180' y1='154' x2='115' y2='124' stroke='#475569' stroke-width='2' marker-end='url(#arr-cpp)'/><line x1='240' y1='154' x2='305' y2='124' stroke='#475569' stroke-width='2' marker-end='url(#arr-cpp)'/></svg>",
+    "options": [
+      "It ensures `D` contains only ONE shared subobject of `A`, initialized directly by the most-derived class `D`",
+      "It forces `D` to inherit only from `B` and ignore `C`",
+      "It automatically marks `A::value` as `static` across all instances",
+      "It duplicates `A` twice and picks `B::value` by default"
+    ],
+    "answerIndex": 0,
+    "explanation": "Without `virtual` inheritance, `D` embeds two separate `A` subobjects (`B::A` and `C::A`), making `d.value` ambiguous. Virtual inheritance merges them into a single shared `A` subobject constructed by `D`."
+  },
+  {
+    "id": "cpp-3",
+    "unit": "Unit 3: Resource Management & Move Semantics",
+    "topic": "Smart Pointers (unique_ptr, shared_ptr, weak_ptr)",
+    "type": "scenario",
+    "question": "Two nodes in a doubly linked list hold `std::shared_ptr` references to each other (`next` and `prev`). When external pointers go out of scope, the memory is never freed. Why, and how do you fix it?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "A cyclic reference keeps both reference counts at 1; change one direction (e.g. `prev`) to `std::weak_ptr`",
+      "`std::shared_ptr` only frees memory when `delete` is called manually",
+      "Replace both pointers with `std::unique_ptr` pointing to each other",
+      "Call `std::move` on both pointers inside the constructor"
+    ],
+    "answerIndex": 0,
+    "explanation": "Circular `shared_ptr` ownership prevents reference counts from reaching zero, leaking both objects. `std::weak_ptr` observes an object without incrementing its strong reference count, breaking the cycle."
+  },
+  {
+    "id": "cpp-4",
+    "unit": "Unit 2: OOP, Constructors & Polymorphism",
+    "topic": "Virtual Functions, vtable & Dynamic Dispatch",
+    "type": "code",
+    "question": "What does this C++ program print? Watch out for object slicing!",
+    "code": "struct Animal {\n    virtual void speak() { std::cout << \"Animal\"; }\n};\nstruct Dog : Animal {\n    void speak() override { std::cout << \"Dog\"; }\n};\nvoid greet(Animal a) { a.speak(); }\n\nint main() {\n    Dog d;\n    greet(d);\n}",
+    "diagram": null,
+    "options": [
+      "Animal",
+      "Dog",
+      "AnimalDog",
+      "Compile-time error: cannot convert Dog to Animal"
+    ],
+    "answerIndex": 0,
+    "explanation": "`greet(Animal a)` accepts `Animal` BY VALUE, causing object slicing: only the `Animal` base part is copied into `a`, with `Animal`'s vtable. Passing by reference (`Animal& a`) preserves polymorphism and prints `Dog`."
+  },
+  {
+    "id": "cpp-5",
+    "unit": "Unit 3: Resource Management & Move Semantics",
+    "topic": "Lvalues, Rvalues, and Move Semantics (std::move)",
+    "type": "conceptual",
+    "question": "What does `std::move(x)` actually do at runtime?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "It performs no movement itself — it is an unconditional cast of `x` to an rvalue reference (`T&&`) so a move constructor/assignment can be selected",
+      "It immediately zeroes out `x`'s memory and frees its heap buffer",
+      "It copies `x` into a temporary register and calls `~T()`",
+      "It transfers ownership only if `x` is declared `const`"
+    ],
+    "answerIndex": 0,
+    "explanation": "`std::move` is essentially `static_cast<T&&>(x)`. The actual resource transfer happens only if the receiving function/constructor accepts an rvalue reference and moves from it (note: moving a `const` object silently falls back to copying!)."
+  },
+  {
+    "id": "cpp-6",
+    "unit": "Unit 3: Resource Management & Move Semantics",
+    "topic": "RAII (Resource Acquisition Is Initialization)",
+    "type": "why",
+    "question": "Why is RAII considered the cornerstone of exception-safe resource management in C++?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Stack-unwinding guarantees local objects' destructors run automatically when leaving a scope, even when an exception is thrown",
+      "RAII enables an automatic tracing garbage collector in the C++ runtime",
+      "RAII prevents functions from ever throwing exceptions",
+      "RAII allocates all resources in static global memory"
+    ],
+    "answerIndex": 0,
+    "explanation": "By tying resource lifetime (files, mutex locks, heap memory) to a stack object's constructor and destructor, C++ deterministically releases resources on every exit path, including early returns and thrown exceptions."
+  },
+  {
+    "id": "cpp-7",
+    "unit": "Unit 4: Templates & STL",
+    "topic": "Iterators & Iterator Invalidation Rules",
+    "type": "code",
+    "question": "Why can the following loop crash or invoke undefined behavior on a `std::vector<int>`?",
+    "code": "std::vector<int> v = {1, 2, 3};\nfor (auto it = v.begin(); it != v.end(); ++it) {\n    if (*it == 2) v.push_back(99);\n}",
+    "diagram": null,
+    "options": [
+      "`push_back` may reallocate the vector's backing array, invalidating `it` and `v.end()` mid-iteration",
+      "`std::vector` does not support `auto` iterators",
+      "`*it == 2` mutates the vector while comparing",
+      "`push_back` can only be called on an empty vector"
+    ],
+    "answerIndex": 0,
+    "explanation": "When `size() == capacity()`, `v.push_back` allocates a larger buffer, moves elements, and frees the old buffer — making existing iterators, pointers, and references dangle."
+  },
+  {
+    "id": "cpp-8",
+    "unit": "Unit 1: Modern C++ Foundations",
+    "topic": "References vs Pointers & const Correctness",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement comparing C++ references (`T&`) and pointers (`T*`).",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "A C++ reference can be reseated later to refer to a different variable using `ref = other;`",
+      "A reference must be initialized when declared",
+      "A pointer can be `nullptr`, whereas a valid reference always aliases an object",
+      "You can have a pointer to a pointer (`int**`), but not a reference to a reference in user declarations"
+    ],
+    "answerIndex": 0,
+    "explanation": "Once bound, a reference can NEVER be rebound to another object. Writing `ref = other;` assigns the VALUE of `other` into the originally referenced object."
+  },
+  {
+    "id": "cpp-9",
+    "unit": "Unit 4: Templates & STL",
+    "topic": "STL Containers (vector, deque, list, map, unordered_map)",
+    "type": "conceptual",
+    "question": "Which statement accurately contrasts `std::map` and `std::unordered_map`?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "`std::map` keeps keys sorted (red-black tree, O(log n) lookup); `std::unordered_map` uses a hash table (O(1) average, O(n) worst-case)",
+      "`std::unordered_map` keeps keys sorted in insertion order",
+      "`std::map` requires a custom hash function for integer keys",
+      "`std::unordered_map` guarantees O(1) worst-case lookup even under hash collisions"
+    ],
+    "answerIndex": 0,
+    "explanation": "`std::map` is typically implemented as a balanced BST (red-black tree) giving sorted iteration and guaranteed O(log n) operations, while `std::unordered_map` hashes keys for O(1) average time without ordering."
+  },
+  {
+    "id": "cpp-10",
+    "unit": "Unit 2: OOP, Constructors & Polymorphism",
+    "topic": "Constructors, Destructors & Initialization Lists",
+    "type": "code",
+    "question": "In what order are the member variables `a` and `b` initialized in the constructor below?",
+    "code": "class Box {\n    int a;\n    int b;\npublic:\n    Box(int x) : b(x), a(b + 1) {}\n};",
+    "diagram": null,
+    "options": [
+      "`a` is initialized BEFORE `b` (declaration order in class), so `a` reads uninitialized `b`!",
+      "`b` is initialized BEFORE `a` because `b(x)` appears first in the initializer list",
+      "Both `a` and `b` are initialized simultaneously to `x + 1`",
+      "C++ guarantees `b` is zero-initialized before `a` reads it"
+    ],
+    "answerIndex": 0,
+    "explanation": "C++ ALWAYS initializes class members in the order they are DECLARED in the class body (`a` then `b`), NOT the order written in the member initializer list. Here `a(b + 1)` uses uninitialized `b` (undefined behavior)."
+  },
+  {
+    "id": "cpp-11",
+    "unit": "Unit 1: Modern C++ Foundations",
+    "topic": "constexpr, enum class, and nullptr",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about `nullptr` vs `NULL` in modern C++.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "`nullptr` implicitly converts to integer `0` when passed to `void f(int)`",
+      "`nullptr` has its own distinct type `std::nullptr_t`",
+      "Passing `NULL` (often `0`) to overloaded `f(int)` and `f(char*)` can unexpectedly call `f(int)`",
+      "`nullptr` cleanly resolves overload ambiguity in favor of pointer overloads"
+    ],
+    "answerIndex": 0,
+    "explanation": "`nullptr` does NOT implicitly convert to `int` — that is precisely why it was introduced! It converts only to pointer types (and `bool` in direct/contextual boolean checks), eliminating `f(int)` vs `f(char*)` surprises."
+  },
+  {
+    "id": "cpp-12",
+    "unit": "Unit 4: Templates & STL",
+    "topic": "STL Algorithms & Lambda Captures",
+    "type": "code",
+    "question": "What does this C++ lambda print?",
+    "code": "int x = 10;\nauto f = [x]() { return x; };\nx = 25;\nstd::cout << f();",
+    "diagram": null,
+    "options": [
+      "10",
+      "25",
+      "0",
+      "Compile error: cannot modify captured variable `x`"
+    ],
+    "answerIndex": 0,
+    "explanation": "`[x]` captures `x` BY VALUE at the moment the lambda is created, storing a snapshot `10` inside the closure object. Changing the outer `x` to 25 later does not affect the lambda's copy."
+  }
+]

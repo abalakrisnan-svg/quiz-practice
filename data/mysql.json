@@ -1,0 +1,206 @@
+[
+  {
+    "id": "mysql-1",
+    "unit": "Unit 1: Querying, Filtering & Joins",
+    "topic": "INNER, LEFT, RIGHT, and SELF JOINs",
+    "type": "diagram",
+    "question": "Which MySQL query selects ONLY rows from table `Customers` (left circle) that have NO matching row in `Orders` (the shaded left crescent)?",
+    "code": null,
+    "diagram": "<svg viewBox='0 0 420 175' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Venn diagram highlighting left-only crescent of Customers minus Orders'><defs><mask id='leftOnly'><rect width='420' height='175' fill='white'/><circle cx='255' cy='88' r='64' fill='black'/></mask></defs><circle cx='165' cy='88' r='64' fill='#93C5FD' mask='url(#leftOnly)'/><circle cx='165' cy='88' r='64' fill='none' stroke='#2563EB' stroke-width='2.5'/><circle cx='255' cy='88' r='64' fill='none' stroke='#64748B' stroke-width='2.5'/><text x='132' y='92' text-anchor='middle' font-size='13' font-weight='700' fill='#1E3A8A'>Customers</text><text x='282' y='92' text-anchor='middle' font-size='13' font-weight='700' fill='#475569'>Orders</text></svg>",
+    "options": [
+      "SELECT c.* FROM Customers c LEFT JOIN Orders o ON c.id = o.customer_id WHERE o.customer_id IS NULL;",
+      "SELECT c.* FROM Customers c INNER JOIN Orders o ON c.id != o.customer_id;",
+      "SELECT c.* FROM Customers c LEFT JOIN Orders o ON c.id = o.customer_id AND o.customer_id IS NULL;",
+      "SELECT c.* FROM Customers c RIGHT JOIN Orders o ON c.id = o.customer_id WHERE o.customer_id = NULL;"
+    ],
+    "answerIndex": 0,
+    "explanation": "A `LEFT JOIN` keeps every customer and fills non-matching order columns with NULL. Filtering `WHERE o.customer_id IS NULL` after the join isolates customers with zero orders (an anti-join). Putting `IS NULL` inside `ON` does NOT filter left rows!"
+  },
+  {
+    "id": "mysql-2",
+    "unit": "Unit 1: Querying, Filtering & Joins",
+    "topic": "SQL Clause Execution Order (FROM to LIMIT)",
+    "type": "code",
+    "question": "Why does this MySQL query fail with `Unknown column 'total' in 'where clause'`?",
+    "code": "SELECT dept_id, SUM(salary) AS total\nFROM employees\nWHERE total > 100000\nGROUP BY dept_id;",
+    "diagram": null,
+    "options": [
+      "WHERE runs BEFORE GROUP BY and SELECT, so aggregated aliases must be filtered in HAVING instead",
+      "SUM() cannot be aliased with the AS keyword in MySQL",
+      "GROUP BY must always be written before FROM",
+      "Column aliases only work with COUNT(*), not SUM()"
+    ],
+    "answerIndex": 0,
+    "explanation": "Logical SQL evaluation order is: FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT. Because WHERE runs before grouping and aliasing, group-level filters belong in `HAVING SUM(salary) > 100000`."
+  },
+  {
+    "id": "mysql-3",
+    "unit": "Unit 4: Indexing, Transactions & Optimization",
+    "topic": "Composite Indexes & Leftmost Prefix Rule",
+    "type": "scenario",
+    "question": "Table `orders` has a single composite B-Tree index `INDEX idx_user_status_date (user_id, status, created_at)`. Which query CANNOT efficiently use this index for lookup?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "SELECT * FROM orders WHERE status = 'PAID' AND created_at > '2026-01-01';",
+      "SELECT * FROM orders WHERE user_id = 42;",
+      "SELECT * FROM orders WHERE user_id = 42 AND status = 'PAID';",
+      "SELECT * FROM orders WHERE user_id = 42 AND status = 'PAID' AND created_at > '2026-01-01';"
+    ],
+    "answerIndex": 0,
+    "explanation": "Under MySQL's leftmost prefix rule, a composite index `(a, b, c)` accelerates lookups starting from `a`, `(a, b)`, or `(a, b, c)`. Skipping the leading column `user_id` prevents a direct B-Tree prefix search."
+  },
+  {
+    "id": "mysql-4",
+    "unit": "Unit 1: Querying, Filtering & Joins",
+    "topic": "NULL Handling (IS NULL, COALESCE, Three-Valued Logic)",
+    "type": "code",
+    "question": "Table `items` has 5 rows, where `discount` is `NULL` in 2 rows and `10` in 3 rows. What does this query return?",
+    "code": "SELECT COUNT(*), COUNT(discount) FROM items;",
+    "diagram": null,
+    "options": [
+      "5 and 3",
+      "5 and 5",
+      "3 and 3",
+      "5 and NULL"
+    ],
+    "answerIndex": 0,
+    "explanation": "`COUNT(*)` counts every row including rows containing NULLs (5), whereas `COUNT(column)` counts only non-NULL values in that column (3)."
+  },
+  {
+    "id": "mysql-5",
+    "unit": "Unit 2: Advanced SQL & Window Functions",
+    "topic": "Window Functions (ROW_NUMBER, RANK, DENSE_RANK, LAG/LEAD)",
+    "type": "code",
+    "question": "Given scores `[100, 90, 90, 80]` sorted descending, what values do `RANK()` vs `DENSE_RANK()` produce?",
+    "code": "SELECT score,\n  RANK() OVER (ORDER BY score DESC) AS rnk,\n  DENSE_RANK() OVER (ORDER BY score DESC) AS drnk\nFROM scores;",
+    "diagram": null,
+    "options": [
+      "RANK: 1, 2, 2, 4 — DENSE_RANK: 1, 2, 2, 3",
+      "RANK: 1, 2, 3, 4 — DENSE_RANK: 1, 2, 2, 4",
+      "RANK: 1, 2, 2, 3 — DENSE_RANK: 1, 2, 2, 4",
+      "Both return 1, 2, 3, 4"
+    ],
+    "answerIndex": 0,
+    "explanation": "When two rows tie at rank 2, `RANK()` leaves a gap and jumps to 4, while `DENSE_RANK()` produces consecutive integers with no gaps (1, 2, 2, 3). `ROW_NUMBER()` assigns unique numbers 1, 2, 3, 4."
+  },
+  {
+    "id": "mysql-6",
+    "unit": "Unit 3: Schema, Data Types & Constraints",
+    "topic": "Data Types (VARCHAR vs CHAR, DECIMAL vs FLOAT, DATETIME vs TIMESTAMP)",
+    "type": "why",
+    "question": "Why should monetary prices in MySQL be stored using `DECIMAL(10, 2)` instead of `FLOAT` or `DOUBLE`?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "`DECIMAL` stores exact base-10 fixed-point digits, avoiding binary floating-point rounding drift in sums and equality checks",
+      "`FLOAT` cannot store negative currency amounts",
+      "`DECIMAL` uses half as much disk space as `FLOAT`",
+      "MySQL refuses to index `FLOAT` columns"
+    ],
+    "answerIndex": 0,
+    "explanation": "`FLOAT` and `DOUBLE` are approximate IEEE 754 binary types where values like `0.10` cannot be represented exactly. `DECIMAL(10, 2)` preserves exact decimal arithmetic required for financial data."
+  },
+  {
+    "id": "mysql-7",
+    "unit": "Unit 1: Querying, Filtering & Joins",
+    "topic": "NULL Handling (IS NULL, COALESCE, Three-Valued Logic)",
+    "type": "scenario",
+    "question": "You run `SELECT * FROM users WHERE id NOT IN (SELECT user_id FROM banned);` and get ZERO rows even though most users are not banned. The `banned.user_id` column contains one `NULL`. Why did this happen?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "`id != NULL` evaluates to UNKNOWN in SQL three-valued logic, making `NOT IN (..., NULL)` never evaluate to TRUE",
+      "`NOT IN` is invalid syntax in MySQL 8",
+      "Subqueries inside `WHERE` only compare against the first row",
+      "MySQL automatically treats `NULL` as matching every integer"
+    ],
+    "answerIndex": 0,
+    "explanation": "`x NOT IN (1, NULL)` expands to `x != 1 AND x != NULL`, which is always FALSE or UNKNOWN — never TRUE! Use `NOT EXISTS` or filter `WHERE user_id IS NOT NULL` in the subquery."
+  },
+  {
+    "id": "mysql-8",
+    "unit": "Unit 3: Schema, Data Types & Constraints",
+    "topic": "InnoDB vs MyISAM Storage Engines",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about MySQL's default InnoDB storage engine.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "InnoDB uses only table-level locking and does not support transactions or foreign keys",
+      "InnoDB supports ACID transactions with row-level locking and MVCC",
+      "InnoDB stores table data physically clustered by its PRIMARY KEY B+ tree",
+      "InnoDB provides automatic crash recovery via redo and undo logs"
+    ],
+    "answerIndex": 0,
+    "explanation": "Table-level locking with no transactions or foreign keys describes the legacy MyISAM engine, NOT InnoDB. InnoDB is MySQL's default specifically because it supports ACID transactions, row-level locking, and foreign keys."
+  },
+  {
+    "id": "mysql-9",
+    "unit": "Unit 2: Advanced SQL & Window Functions",
+    "topic": "UNION vs UNION ALL & Set Operations",
+    "type": "why",
+    "question": "When combining two disjoint result sets that cannot contain duplicates, why is `UNION ALL` noticeably faster than `UNION`?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "`UNION` must sort or hash the combined rows to deduplicate them, whereas `UNION ALL` simply appends rows directly",
+      "`UNION ALL` runs queries on separate database servers",
+      "`UNION` converts every column to TEXT before merging",
+      "`UNION ALL` skips checking whether both SELECT queries have the same column count"
+    ],
+    "answerIndex": 0,
+    "explanation": "`UNION` performs an implicit `DISTINCT` across the merged output, requiring extra memory/CPU for sorting or temporary hash tables. When duplicates are impossible or acceptable, `UNION ALL` avoids that overhead."
+  },
+  {
+    "id": "mysql-10",
+    "unit": "Unit 4: Indexing, Transactions & Optimization",
+    "topic": "Covering Indexes & EXPLAIN Query Plans",
+    "type": "conceptual",
+    "question": "In MySQL `EXPLAIN` output, what does `Using index` in the `Extra` column mean?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "The query was satisfied entirely from a covering index without reading the underlying table rows",
+      "MySQL performed a full table scan and ignored all indexes",
+      "MySQL created a temporary disk table to sort results",
+      "The index is corrupted and needs `ANALYZE TABLE`"
+    ],
+    "answerIndex": 0,
+    "explanation": "A covering index includes all columns referenced in `SELECT`, `WHERE`, and `ORDER BY`, allowing InnoDB to answer the query directly from index pages without costly clustered-table lookups."
+  },
+  {
+    "id": "mysql-11",
+    "unit": "Unit 4: Indexing, Transactions & Optimization",
+    "topic": "InnoDB Isolation Levels & Phantom Reads",
+    "type": "conceptual",
+    "question": "What is the default transaction isolation level in MySQL InnoDB, and how does InnoDB prevent phantom reads in locking reads?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "REPEATABLE READ — using MVCC snapshots for normal reads and next-key (gap + record) locks for locking reads",
+      "READ UNCOMMITTED — using table locks on every SELECT",
+      "READ COMMITTED — by disabling all concurrent writes globally",
+      "SERIALIZABLE — by running only one connection at a time"
+    ],
+    "answerIndex": 0,
+    "explanation": "InnoDB defaults to `REPEATABLE READ`. Consistent non-locking reads see a point-in-time MVCC snapshot, while locking reads (`FOR UPDATE`) acquire next-key locks (record + gap) to block phantom inserts."
+  },
+  {
+    "id": "mysql-12",
+    "unit": "Unit 1: Querying, Filtering & Joins",
+    "topic": "GROUP BY, HAVING vs WHERE & Aggregate Functions",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about `DELETE`, `TRUNCATE`, and `DROP` in MySQL.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "`TRUNCATE TABLE` removes rows one by one and fires `ON DELETE` triggers for every row",
+      "`DELETE FROM t WHERE ...` is DML and can be rolled back inside a transaction",
+      "`TRUNCATE TABLE` resets `AUTO_INCREMENT` counters and is treated as DDL (implicitly commits)",
+      "`DROP TABLE` removes both the data and the table schema definition"
+    ],
+    "answerIndex": 0,
+    "explanation": "`TRUNCATE TABLE` drops and recreates the table storage pages as a DDL operation — it is much faster than `DELETE`, resets `AUTO_INCREMENT`, causes an implicit commit, and does NOT fire `DELETE` triggers."
+  }
+]

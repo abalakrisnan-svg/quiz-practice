@@ -1,0 +1,206 @@
+[
+  {
+    "id": "ds-1",
+    "unit": "Unit 2: Trees & Balanced Search Trees",
+    "topic": "Binary Tree Traversals (Inorder, Preorder, Postorder, Level)",
+    "type": "diagram",
+    "question": "What is the POSTORDER traversal (Left, Right, Root) of the binary tree shown below?",
+    "code": null,
+    "diagram": "<svg viewBox='0 0 420 205' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Binary tree with root 50, left 30 (children 20, 40), right 70 (child 80)'><line x1='210' y1='36' x2='125' y2='100' stroke='#64748B' stroke-width='2.2'/><line x1='210' y1='36' x2='295' y2='100' stroke='#64748B' stroke-width='2.2'/><line x1='125' y1='100' x2='75' y2='168' stroke='#64748B' stroke-width='2.2'/><line x1='125' y1='100' x2='175' y2='168' stroke='#64748B' stroke-width='2.2'/><line x1='295' y1='100' x2='345' y2='168' stroke='#64748B' stroke-width='2.2'/><g font-size='15' font-weight='700' text-anchor='middle'><circle cx='210' cy='36' r='22' fill='#DBEAFE' stroke='#2563EB' stroke-width='2.5'/><text x='210' y='41' fill='#1E3A8A'>50</text><circle cx='125' cy='100' r='22' fill='#E0F2FE' stroke='#0284C7' stroke-width='2.5'/><text x='125' y='105' fill='#0C4A6E'>30</text><circle cx='295' cy='100' r='22' fill='#E0F2FE' stroke='#0284C7' stroke-width='2.5'/><text x='295' y='105' fill='#0C4A6E'>70</text><circle cx='75' cy='168' r='22' fill='#ECFDF5' stroke='#059669' stroke-width='2.5'/><text x='75' y='173' fill='#065F46'>20</text><circle cx='175' cy='168' r='22' fill='#ECFDF5' stroke='#059669' stroke-width='2.5'/><text x='175' y='173' fill='#065F46'>40</text><circle cx='345' cy='168' r='22' fill='#ECFDF5' stroke='#059669' stroke-width='2.5'/><text x='345' y='173' fill='#065F46'>80</text></g></svg>",
+    "options": [
+      "20, 40, 30, 80, 70, 50",
+      "50, 30, 20, 40, 70, 80",
+      "20, 30, 40, 50, 70, 80",
+      "20, 40, 80, 30, 70, 50"
+    ],
+    "answerIndex": 0,
+    "explanation": "Postorder visits Left subtree (20, 40, 30), then Right subtree (80, 70), and finally the Root (50), yielding 20, 40, 30, 80, 70, 50."
+  },
+  {
+    "id": "ds-2",
+    "unit": "Unit 1: Complexity & Linear Structures",
+    "topic": "Singly, Doubly, and Circular Linked Lists",
+    "type": "diagram",
+    "question": "In the singly linked list below, you execute `p->next = p->next->next;` without saving a pointer to node 20 first. What happens?",
+    "code": null,
+    "diagram": "<svg viewBox='0 0 520 120' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Singly linked list 10 -> 20 -> 30 -> NULL with pointer p at 10'><defs><marker id='arr-ds' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#334155'/></marker></defs><text x='62' y='24' text-anchor='middle' font-size='14' font-weight='700' fill='#D97706'>p</text><line x1='62' y1='30' x2='62' y2='48' stroke='#D97706' stroke-width='2.2' marker-end='url(#arr-ds)'/><rect x='22' y='52' width='80' height='44' rx='6' fill='#FEF3C7' stroke='#D97706' stroke-width='2'/><line x1='74' y1='52' x2='74' y2='96' stroke='#D97706' stroke-width='1.5'/><text x='48' y='79' text-anchor='middle' font-size='15' font-weight='700' fill='#92400E'>10</text><line x1='102' y1='74' x2='156' y2='74' stroke='#334155' stroke-width='2' marker-end='url(#arr-ds)'/><rect x='162' y='52' width='80' height='44' rx='6' fill='#EFF6FF' stroke='#2563EB' stroke-width='2'/><line x1='214' y1='52' x2='214' y2='96' stroke='#2563EB' stroke-width='1.5'/><text x='188' y='79' text-anchor='middle' font-size='15' font-weight='700' fill='#1E3A8A'>20</text><line x1='242' y1='74' x2='296' y2='74' stroke='#334155' stroke-width='2' marker-end='url(#arr-ds)'/><rect x='302' y='52' width='80' height='44' rx='6' fill='#EFF6FF' stroke='#2563EB' stroke-width='2'/><line x1='354' y1='52' x2='354' y2='96' stroke='#2563EB' stroke-width='1.5'/><text x='328' y='79' text-anchor='middle' font-size='15' font-weight='700' fill='#1E3A8A'>30</text><line x1='382' y1='74' x2='432' y2='74' stroke='#334155' stroke-width='2' marker-end='url(#arr-ds)'/><text x='465' y='79' text-anchor='middle' font-size='14' font-weight='700' fill='#64748B'>NULL</text></svg>",
+    "options": [
+      "Node 10 now points to 30, and node 20 becomes unreachable (a memory leak in manual-memory languages)",
+      "Node 30 is deleted and node 20 points to NULL",
+      "A cycle is created between node 10 and node 20",
+      "The operation causes a null pointer dereference immediately"
+    ],
+    "answerIndex": 0,
+    "explanation": "Reassigning p->next to p->next->next bypasses node 20 so 10 links straight to 30. Without storing a temporary pointer to node 20 first, you lose the only reference to it and cannot free it."
+  },
+  {
+    "id": "ds-3",
+    "unit": "Unit 1: Complexity & Linear Structures",
+    "topic": "Stacks & Expression Evaluation (Infix/Postfix)",
+    "type": "code",
+    "question": "Evaluate the following postfix (Reverse Polish Notation) expression using a stack:",
+    "code": "6  2  3  +  -  3  8  2  /  +  *",
+    "diagram": null,
+    "options": [
+      "7",
+      "21",
+      "-7",
+      "11"
+    ],
+    "answerIndex": 0,
+    "explanation": "Step by step: 2+3=5; 6-5=1; 8/2=4; 3+4=7; 1*7=7. Notice operand order matters for subtraction and division: the earlier popped value is the right-hand operand."
+  },
+  {
+    "id": "ds-4",
+    "unit": "Unit 1: Complexity & Linear Structures",
+    "topic": "Arrays & Dynamic Array Amortization",
+    "type": "why",
+    "question": "Why does a dynamic array double its capacity (geometric growth) rather than growing by a fixed constant (e.g. +10 slots) when full?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Doubling achieves O(1) amortized append time, whereas fixed increments degrade to O(n) amortized per append",
+      "Doubling guarantees zero unused memory overhead at all times",
+      "Fixed increments make random index lookup O(log n) instead of O(1)",
+      "CPUs can only allocate memory blocks whose sizes are powers of two"
+    ],
+    "answerIndex": 0,
+    "explanation": "With doubling, n appends copy at most 1 + 2 + 4 + ... + n < 2n elements total, which is O(1) amortized. Growing by a constant k copies k + 2k + ... + n = O(n^2) elements across n appends, or O(n) per append."
+  },
+  {
+    "id": "ds-5",
+    "unit": "Unit 2: Trees & Balanced Search Trees",
+    "topic": "Binary Heaps & Priority Queues",
+    "type": "conceptual",
+    "question": "What is the time complexity of building a binary heap from an unsorted array of n elements using Floyd's bottom-up heapify algorithm?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Most nodes in a binary heap sit near the bottom and sift down very few levels (half are leaves doing 0 work). Summing work across all heights yields a convergent series bounded by O(n), faster than n repeated insertions O(n log n)."
+  },
+  {
+    "id": "ds-6",
+    "unit": "Unit 4: Graphs & Graph Algorithms",
+    "topic": "Shortest Path Algorithms (Dijkstra & Bellman-Ford)",
+    "type": "scenario",
+    "question": "A road-routing engine models toll roads and rebate lanes where some edges have NEGATIVE weights (but no negative cycles). Why does standard Dijkstra's algorithm fail here?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Dijkstra greedily finalizes the closest unvisited node, assuming later paths cannot shorten an already finalized distance",
+      "Dijkstra can only run on directed acyclic graphs (DAGs)",
+      "Priority queues cannot store negative integers",
+      "Dijkstra fails to visit disconnected vertices in the graph"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dijkstra's greedy invariant relies on non-negative edge weights: once a node is popped with minimum distance, no future edge can reduce it. A negative edge later can invalidate that finalized distance; Bellman-Ford handles negative edges."
+  },
+  {
+    "id": "ds-7",
+    "unit": "Unit 3: Hashing & Specialized Structures",
+    "topic": "Collision Resolution (Chaining vs Open Addressing)",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about hash tables and collision resolution.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "In open addressing, deleting a key can safely set its slot straight back to EMPTY without breaking lookups",
+      "Linear probing suffers from primary clustering as contiguous occupied runs grow",
+      "Separate chaining allows load factors greater than 1.0",
+      "Double hashing reduces clustering by computing step sizes with a second hash function"
+    ],
+    "answerIndex": 0,
+    "explanation": "In open addressing, setting a deleted slot directly to EMPTY prematurely terminates probe chains for keys inserted later. Deletions must mark the slot with a tombstone (DELETED) marker or shift subsequent elements."
+  },
+  {
+    "id": "ds-8",
+    "unit": "Unit 2: Trees & Balanced Search Trees",
+    "topic": "AVL Trees & Rotations (LL, RR, LR, RL)",
+    "type": "scenario",
+    "question": "You insert keys 30, 10, and 20 (in that order) into an empty AVL tree. Which rotation sequence restores balance?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Left-Right (LR) rotation: left-rotate around 10, then right-rotate around 30",
+      "Single Right (LL) rotation around 30",
+      "Single Left (RR) rotation around 10",
+      "Right-Left (RL) rotation: right-rotate around 30, then left-rotate around 10"
+    ],
+    "answerIndex": 0,
+    "explanation": "10 is the left child of 30, and 20 is the right child of 10, creating a Left-Right (zig-zag) imbalance at 30. Left-rotating 10 brings 20 up, then right-rotating 30 makes 20 the balanced root with children 10 and 30."
+  },
+  {
+    "id": "ds-9",
+    "unit": "Unit 5: Sorting & Searching",
+    "topic": "Merge Sort & Quick Sort Partitioning",
+    "type": "conceptual",
+    "question": "Which comparison sort guarantees O(n log n) worst-case time AND stability, at the cost of O(n) extra auxiliary space for arrays?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Merge Sort",
+      "Quick Sort",
+      "Heap Sort",
+      "Insertion Sort"
+    ],
+    "answerIndex": 0,
+    "explanation": "Merge Sort always splits evenly so worst-case time is O(n log n), and its merge step preserves equal-key order (stable), requiring O(n) auxiliary space. Heap Sort is O(1) space but unstable; Quick Sort has O(n^2) worst-case."
+  },
+  {
+    "id": "ds-10",
+    "unit": "Unit 4: Graphs & Graph Algorithms",
+    "topic": "Depth-First Search (DFS), Cycles & Topological Sort",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about topological sorting.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Every directed acyclic graph (DAG) has a unique topological ordering",
+      "A directed graph has a topological ordering if and only if it contains no directed cycles",
+      "Kahn's algorithm repeatedly removes vertices with in-degree 0 using a queue",
+      "DFS can produce a topological order by prepending vertices as they finish"
+    ],
+    "answerIndex": 0,
+    "explanation": "A DAG can have many valid topological orders whenever two independent vertices have no dependency path between them. A topological order is unique only if the DAG contains a Hamiltonian directed path."
+  },
+  {
+    "id": "ds-11",
+    "unit": "Unit 1: Complexity & Linear Structures",
+    "topic": "Asymptotic Complexity (Big-O, Omega, Theta)",
+    "type": "code",
+    "question": "What is the tight worst-case time complexity of the following loop in terms of n?",
+    "code": "int count = 0;\nfor (int i = n; i > 0; i /= 2) {\n  for (int j = 0; j < i; j++) {\n    count++;\n  }\n}",
+    "diagram": null,
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "answerIndex": 0,
+    "explanation": "The inner loop runs n + n/2 + n/4 + ... + 1 times. That geometric series sums to less than 2n, so the total time complexity is O(n), not O(n log n)!"
+  },
+  {
+    "id": "ds-12",
+    "unit": "Unit 3: Hashing & Specialized Structures",
+    "topic": "Disjoint Set Union (Union-Find with Path Compression)",
+    "type": "why",
+    "question": "Why are 'union by rank' and 'path compression' used together in a Disjoint Set Union (Union-Find) data structure?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "They keep trees nearly flat, achieving O(alpha(n)) amortized time per operation (practically constant)",
+      "They allow O(1) deletion of arbitrary elements from a set",
+      "They sort all elements inside each disjoint set in ascending order",
+      "They eliminate the need to store parent pointers"
+    ],
+    "answerIndex": 0,
+    "explanation": "Union by rank attaches the shorter tree under the taller root, and path compression points visited nodes directly to the root. Combined, m operations take O(m * alpha(n)), where alpha is the inverse Ackermann function (<= 4 for all practical n)."
+  }
+]

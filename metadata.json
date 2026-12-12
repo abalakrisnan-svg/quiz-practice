@@ -1,0 +1,6 @@
+{
+  "name": "CS Quiz Practice",
+  "description": "Offline-ready Computer Science quiz practice PWA covering DBMS, Data Structures, Python, C, C++, Operating Systems, System Structure, HTML, and MySQL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

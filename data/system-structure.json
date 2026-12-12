@@ -1,0 +1,206 @@
+[
+  {
+    "id": "sys-1",
+    "unit": "Unit 3: CPU Organization & Pipelining",
+    "topic": "Pipeline Hazards (Structural, Data, Control)",
+    "type": "diagram",
+    "question": "In the 5-stage classic RISC pipeline diagram below, instruction I2 reads `R1` right after I1 writes `R1`. What kind of hazard is this, and what hardware technique eliminates the stall here?",
+    "code": "I1: ADD R1, R2, R3\nI2: SUB R4, R1, R5",
+    "diagram": "<svg viewBox='0 0 540 130' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='5-stage pipeline diagram showing RAW data dependency between ADD EX and SUB EX'><defs><marker id='arr-sys' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#DC2626'/></marker></defs><text x='14' y='44' font-size='13' font-weight='700' fill='#1E293B'>I1 (ADD)</text><rect x='92' y='22' width='68' height='34' rx='5' fill='#EFF6FF' stroke='#2563EB' stroke-width='1.8'/><text x='126' y='44' text-anchor='middle' font-size='13' font-weight='700' fill='#1E3A8A'>IF</text><rect x='166' y='22' width='68' height='34' rx='5' fill='#EFF6FF' stroke='#2563EB' stroke-width='1.8'/><text x='200' y='44' text-anchor='middle' font-size='13' font-weight='700' fill='#1E3A8A'>ID</text><rect x='240' y='22' width='68' height='34' rx='5' fill='#FEF3C7' stroke='#D97706' stroke-width='2.2'/><text x='274' y='44' text-anchor='middle' font-size='13' font-weight='700' fill='#92400E'>EX</text><rect x='314' y='22' width='68' height='34' rx='5' fill='#EFF6FF' stroke='#2563EB' stroke-width='1.8'/><text x='348' y='44' text-anchor='middle' font-size='13' font-weight='700' fill='#1E3A8A'>MEM</text><rect x='388' y='22' width='68' height='34' rx='5' fill='#ECFDF5' stroke='#059669' stroke-width='1.8'/><text x='422' y='44' text-anchor='middle' font-size='13' font-weight='700' fill='#065F46'>WB</text><text x='14' y='98' font-size='13' font-weight='700' fill='#1E293B'>I2 (SUB)</text><rect x='166' y='76' width='68' height='34' rx='5' fill='#F1F5F9' stroke='#64748B' stroke-width='1.8'/><text x='200' y='98' text-anchor='middle' font-size='13' font-weight='700' fill='#334155'>IF</text><rect x='240' y='76' width='68' height='34' rx='5' fill='#F1F5F9' stroke='#64748B' stroke-width='1.8'/><text x='274' y='98' text-anchor='middle' font-size='13' font-weight='700' fill='#334155'>ID</text><rect x='314' y='76' width='68' height='34' rx='5' fill='#FEF3C7' stroke='#D97706' stroke-width='2.2'/><text x='348' y='98' text-anchor='middle' font-size='13' font-weight='700' fill='#92400E'>EX</text><rect x='388' y='76' width='68' height='34' rx='5' fill='#F1F5F9' stroke='#64748B' stroke-width='1.8'/><text x='422' y='98' text-anchor='middle' font-size='13' font-weight='700' fill='#334155'>MEM</text><rect x='462' y='76' width='68' height='34' rx='5' fill='#F1F5F9' stroke='#64748B' stroke-width='1.8'/><text x='496' y='98' text-anchor='middle' font-size='13' font-weight='700' fill='#334155'>WB</text><path d='M308 52 C312 66, 312 72, 314 82' fill='none' stroke='#DC2626' stroke-width='2.5' marker-end='url(#arr-sys)'/></svg>",
+    "options": [
+      "RAW (Read-After-Write) data hazard — resolved by EX-to-EX forwarding (bypassing)",
+      "Control hazard — resolved by branch prediction",
+      "Structural hazard — resolved by adding a second ALU",
+      "WAR (Write-After-Read) hazard — cannot occur in a 5-stage pipeline"
+    ],
+    "answerIndex": 0,
+    "explanation": "I2 needs `R1` computed by I1 before I1 reaches WB. Forwarding routes I1's ALU result straight from the EX/MEM pipeline register into I2's EX ALU input with zero bubble cycles."
+  },
+  {
+    "id": "sys-2",
+    "unit": "Unit 4: Memory Hierarchy & I/O Systems",
+    "topic": "Locality of Reference (Temporal & Spatial)",
+    "type": "code",
+    "question": "In C (row-major 2D array layout), why is Loop A dramatically faster than Loop B on a modern CPU with caches?",
+    "code": "// Loop A (row-wise)\nfor (int i = 0; i < N; i++)\n  for (int j = 0; j < N; j++)\n    sum += M[i][j];\n\n// Loop B (column-wise)\nfor (int j = 0; j < N; j++)\n  for (int i = 0; i < N; i++)\n    sum += M[i][j];",
+    "diagram": null,
+    "options": [
+      "Loop A accesses contiguous memory addresses, maximizing spatial locality and cache line hits",
+      "Loop A executes fewer total additions than Loop B",
+      "Loop B triggers division instructions on every iteration",
+      "Loop B bypasses the ALU and runs on the DMA controller"
+    ],
+    "answerIndex": 0,
+    "explanation": "C stores 2D arrays row by row. Loop A walks sequentially across each 64-byte cache line (high spatial locality), whereas Loop B jumps by stride `N` elements on every step, causing constant cache misses."
+  },
+  {
+    "id": "sys-3",
+    "unit": "Unit 1: Data Representation & Digital Logic",
+    "topic": "Two's Complement & Binary Arithmetic",
+    "type": "conceptual",
+    "question": "In 8-bit two's complement representation, what is the decimal value of binary `1111 1011`?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "-5",
+      "-123",
+      "251",
+      "-4"
+    ],
+    "answerIndex": 0,
+    "explanation": "The MSB is 1 (negative). Invert all bits (`0000 0100` = 4) and add 1 (`0000 0101` = 5), giving -5. Equivalently: -128 + 64 + 32 + 16 + 8 + 2 + 1 = -5."
+  },
+  {
+    "id": "sys-4",
+    "unit": "Unit 4: Memory Hierarchy & I/O Systems",
+    "topic": "Programmed I/O, Interrupts, and DMA",
+    "type": "why",
+    "question": "Why does Direct Memory Access (DMA) significantly improve throughput during large disk or network transfers?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "The DMA controller transfers blocks directly between I/O device and RAM, interrupting the CPU only once when the block completes",
+      "DMA removes the need for RAM by sending data directly into CPU registers",
+      "DMA doubles the clock frequency of the CPU during I/O",
+      "DMA compresses every byte in hardware before writing to cache"
+    ],
+    "answerIndex": 0,
+    "explanation": "Without DMA, programmed or interrupt-driven I/O forces the CPU to move every word manually. DMA offloads bulk transfers to a dedicated controller and raises a single completion interrupt."
+  },
+  {
+    "id": "sys-5",
+    "unit": "Unit 4: Memory Hierarchy & I/O Systems",
+    "topic": "Cache Mapping (Direct, Associative, Set-Associative)",
+    "type": "code",
+    "question": "A 32-bit byte-addressed system has a 16 KB direct-mapped cache with 64-byte cache blocks. How are the 32 address bits split into [Tag | Index | Offset]?",
+    "code": "Cache size = 16 KB = 2^14 bytes\nBlock size = 64 B  = 2^6 bytes\nNumber of lines = 2^14 / 2^6 = 2^8 = 256",
+    "diagram": null,
+    "options": [
+      "18-bit Tag | 8-bit Index | 6-bit Offset",
+      "20-bit Tag | 6-bit Index | 6-bit Offset",
+      "16-bit Tag | 10-bit Index | 6-bit Offset",
+      "18-bit Tag | 6-bit Index | 8-bit Offset"
+    ],
+    "answerIndex": 0,
+    "explanation": "64-byte blocks need log2(64) = 6 offset bits. 256 cache lines need log2(256) = 8 index bits. Remaining tag bits = 32 - 8 - 6 = 18 bits."
+  },
+  {
+    "id": "sys-6",
+    "unit": "Unit 2: Instruction Set Architecture (ISA)",
+    "topic": "Stack Frames, Calling Conventions & Little/Big Endian",
+    "type": "diagram",
+    "question": "If the 32-bit integer `0x12345678` is stored at address `0x1000` on a LITTLE-ENDIAN machine (like x86-64), which byte sits at address `0x1000`?",
+    "code": null,
+    "diagram": "<svg viewBox='0 0 460 110' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Memory byte slots at addresses 0x1000 through 0x1003'><rect x='30' y='20' width='95' height='48' rx='6' fill='#FEF3C7' stroke='#D97706' stroke-width='2.2'/><text x='77' y='50' text-anchor='middle' font-size='16' font-weight='700' fill='#92400E'>?</text><text x='77' y='88' text-anchor='middle' font-size='12' font-weight='600' fill='#475569'>0x1000</text><rect x='135' y='20' width='95' height='48' rx='6' fill='#EFF6FF' stroke='#2563EB' stroke-width='1.8'/><text x='182' y='50' text-anchor='middle' font-size='14' font-weight='600' fill='#1E3A8A'>0x56</text><text x='182' y='88' text-anchor='middle' font-size='12' font-weight='600' fill='#475569'>0x1001</text><rect x='240' y='20' width='95' height='48' rx='6' fill='#EFF6FF' stroke='#2563EB' stroke-width='1.8'/><text x='287' y='50' text-anchor='middle' font-size='14' font-weight='600' fill='#1E3A8A'>0x34</text><text x='287' y='88' text-anchor='middle' font-size='12' font-weight='600' fill='#475569'>0x1002</text><rect x='345' y='20' width='95' height='48' rx='6' fill='#EFF6FF' stroke='#2563EB' stroke-width='1.8'/><text x='392' y='50' text-anchor='middle' font-size='14' font-weight='600' fill='#1E3A8A'>0x12</text><text x='392' y='88' text-anchor='middle' font-size='12' font-weight='600' fill='#475569'>0x1003</text></svg>",
+    "options": [
+      "0x78",
+      "0x12",
+      "0x87",
+      "0x34"
+    ],
+    "answerIndex": 0,
+    "explanation": "Little-endian stores the LEAST significant byte (`0x78`) at the lowest memory address (`0x1000`), and the most significant byte (`0x12`) at the highest address (`0x1003`)."
+  },
+  {
+    "id": "sys-7",
+    "unit": "Unit 2: Instruction Set Architecture (ISA)",
+    "topic": "RISC vs CISC Architecture Trade-offs",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about classic RISC architecture principles.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "RISC allows arithmetic instructions like ADD to operate directly on two memory operands in one instruction",
+      "RISC uses a load-store model where only load and store instructions access memory",
+      "Fixed-length instructions simplify instruction fetch and decode in pipelines",
+      "RISC provides a larger uniform general-purpose register file to reduce memory traffic"
+    ],
+    "answerIndex": 0,
+    "explanation": "Memory-to-memory arithmetic is characteristic of CISC. RISC follows a strict load-store architecture: operands must be loaded into registers before ALU instructions operate on them."
+  },
+  {
+    "id": "sys-8",
+    "unit": "Unit 4: Memory Hierarchy & I/O Systems",
+    "topic": "Write Policies (Write-Through vs Write-Back) & AMAT",
+    "type": "conceptual",
+    "question": "What is the purpose of a 'dirty bit' in a cache line?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "In a write-back cache, it tracks whether a modified line must be written to lower memory upon eviction",
+      "It marks a cache line that has suffered a hardware parity error",
+      "It indicates that a line belongs to kernel mode rather than user mode",
+      "In a write-through cache, it prevents multiple reads of the same word"
+    ],
+    "answerIndex": 0,
+    "explanation": "Write-back caches update main memory lazily only when a modified block is evicted. The dirty bit avoids wasting memory bandwidth writing back clean (unmodified) lines."
+  },
+  {
+    "id": "sys-9",
+    "unit": "Unit 1: Data Representation & Digital Logic",
+    "topic": "IEEE 754 Floating-Point Representation",
+    "type": "scenario",
+    "question": "In IEEE 754 binary floating-point arithmetic, why does `0.1 + 0.2 == 0.3` evaluate to `false` in C, Python, and JavaScript?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "0.1 and 0.2 are repeating fractions in base-2, so finite mantissa rounding introduces tiny representation errors",
+      "IEEE 754 cannot represent numbers smaller than 1.0",
+      "Floating-point addition truncates numbers to integers before adding",
+      "The `==` operator compares memory addresses for floats"
+    ],
+    "answerIndex": 0,
+    "explanation": "Just as 1/3 repeats endlessly in base-10 (0.333...), 1/10 repeats endlessly in base-2 (0.0001100110011...). Rounding at 53 bits of precision makes `0.1 + 0.2` equal `0.30000000000000004`."
+  },
+  {
+    "id": "sys-10",
+    "unit": "Unit 1: Data Representation & Digital Logic",
+    "topic": "Combinational Circuits (MUX, Decoder, ALU)",
+    "type": "conceptual",
+    "question": "How many select lines are required by a 16-to-1 Multiplexer (MUX)?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "4",
+      "8",
+      "16",
+      "2"
+    ],
+    "answerIndex": 0,
+    "explanation": "A 2^n-to-1 multiplexer requires `n` select lines to uniquely address each input line. Since 16 = 2^4, it needs 4 select lines."
+  },
+  {
+    "id": "sys-11",
+    "unit": "Unit 3: CPU Organization & Pipelining",
+    "topic": "Instruction Pipelining & Speedup Calculation",
+    "type": "why",
+    "question": "Why does pipelining increase instruction THROUGHPUT without reducing the LATENCY of a single individual instruction?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Multiple instructions overlap in different stages simultaneously, while one instruction still traverses every stage (plus pipeline register overhead)",
+      "Pipelining skips the Decode stage for every second instruction",
+      "Pipelining executes the entire program in one single clock cycle",
+      "Pipelining removes the need for a clock signal"
+    ],
+    "answerIndex": 0,
+    "explanation": "Like an assembly line, pipelining finishes one instruction nearly every clock cycle (higher throughput), even though a single instruction still takes `k` stages — slightly longer than non-pipelined due to latch overhead."
+  },
+  {
+    "id": "sys-12",
+    "unit": "Unit 1: Data Representation & Digital Logic",
+    "topic": "Sequential Circuits (Flip-Flops, Registers, Counters)",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement comparing combinational and sequential digital circuits.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "A combinational circuit's output depends on both current inputs and stored past state",
+      "Sequential circuits use memory elements like flip-flops or latches to retain state",
+      "Adders, decoders, and multiplexers are examples of combinational circuits",
+      "Edge-triggered flip-flops sample inputs only on a rising or falling clock edge"
+    ],
+    "answerIndex": 0,
+    "explanation": "Combinational circuits are stateless: their outputs are pure boolean functions of their CURRENT inputs alone. Only sequential circuits depend on both current inputs and previous state."
+  }
+]

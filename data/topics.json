@@ -1,0 +1,277 @@
+{
+  "dbms": {
+    "Unit 1: Database Architecture & ER Modeling": [
+      "Three-Schema Architecture & Data Independence",
+      "Entity-Relationship (ER) & Extended ER Diagrams",
+      "Cardinality Ratios & Participation Constraints",
+      "Weak Entities & Identifying Relationships",
+      "Mapping ER Diagrams to Relational Tables"
+    ],
+    "Unit 2: Relational Model & Algebra": [
+      "Primary, Candidate, Super, and Foreign Keys",
+      "Integrity Constraints (Entity & Referential)",
+      "Relational Algebra (Select, Project, Join, Division)",
+      "Tuple & Domain Relational Calculus",
+      "Views & Updatable View Restrictions"
+    ],
+    "Unit 3: Normalization & Schema Design": [
+      "Functional Dependencies & Armstrong Axioms",
+      "Attribute Closure & Candidate Key Discovery",
+      "1NF, 2NF, and 3NF Decomposition",
+      "Boyce-Codd Normal Form (BCNF)",
+      "Lossless Join & Dependency Preservation"
+    ],
+    "Unit 4: Transactions, Concurrency & Recovery": [
+      "ACID Properties & Transaction States",
+      "Conflict & View Serializability",
+      "Two-Phase Locking (2PL) & Deadlock Handling",
+      "Timestamp Ordering & MVCC",
+      "Write-Ahead Logging (WAL) & ARIES Recovery"
+    ],
+    "Unit 5: Indexing & Query Processing": [
+      "Primary, Clustered, and Secondary Indexes",
+      "B-Tree & B+ Tree Indexing",
+      "Static & Dynamic Hashing",
+      "Query Optimization & Execution Plans"
+    ]
+  },
+  "data-structures": {
+    "Unit 1: Complexity & Linear Structures": [
+      "Asymptotic Complexity (Big-O, Omega, Theta)",
+      "Arrays & Dynamic Array Amortization",
+      "Singly, Doubly, and Circular Linked Lists",
+      "Stacks & Expression Evaluation (Infix/Postfix)",
+      "Queues, Circular Queues, and Deques"
+    ],
+    "Unit 2: Trees & Balanced Search Trees": [
+      "Binary Tree Traversals (Inorder, Preorder, Postorder, Level)",
+      "Binary Search Trees (BST) Operations",
+      "AVL Trees & Rotations (LL, RR, LR, RL)",
+      "Red-Black Trees & B-Trees",
+      "Binary Heaps & Priority Queues"
+    ],
+    "Unit 3: Hashing & Specialized Structures": [
+      "Hash Functions & Load Factor",
+      "Collision Resolution (Chaining vs Open Addressing)",
+      "Tries (Prefix Trees) & Autocomplete",
+      "Disjoint Set Union (Union-Find with Path Compression)",
+      "Segment Trees & Fenwick (BIT) Trees"
+    ],
+    "Unit 4: Graphs & Graph Algorithms": [
+      "Graph Representations (Adjacency List vs Matrix)",
+      "Breadth-First Search (BFS) & Shortest Unweighted Path",
+      "Depth-First Search (DFS), Cycles & Topological Sort",
+      "Minimum Spanning Trees (Kruskal & Prim)",
+      "Shortest Path Algorithms (Dijkstra & Bellman-Ford)"
+    ],
+    "Unit 5: Sorting & Searching": [
+      "Binary Search & Search on Answer Space",
+      "Merge Sort & Quick Sort Partitioning",
+      "Heap Sort & Stability of Sorting Algorithms",
+      "Counting Sort & Radix Sort"
+    ]
+  },
+  "python": {
+    "Unit 1: Core Data Model & Types": [
+      "Mutable vs Immutable Objects & References",
+      "Lists, Tuples, Sets, and Dictionaries",
+      "Slicing, Unpacking, and Comprehensions",
+      "Shallow Copy vs Deep Copy",
+      "String Formatting & Encoding"
+    ],
+    "Unit 2: Functions, Scope & Closures": [
+      "LEGB Scope Resolution & nonlocal/global",
+      "Default Mutable Argument Pitfalls",
+      "First-Class Functions, Lambdas & Closures",
+      "Decorators & functools.wraps",
+      "*args, **kwargs, and Keyword-Only Parameters"
+    ],
+    "Unit 3: Iterators, Generators & Functional Tools": [
+      "Iterator Protocol (__iter__ and __next__)",
+      "Generators, yield, and Lazy Evaluation",
+      "Generator Expressions vs List Comprehensions",
+      "itertools & Built-in map/filter/zip"
+    ],
+    "Unit 4: Object-Oriented Python": [
+      "Classes, __init__, __repr__, and Dunder Methods",
+      "Inheritance, super(), and Method Resolution Order (MRO)",
+      "Properties (@property), Class & Static Methods",
+      "Dataclasses & Abstract Base Classes"
+    ],
+    "Unit 5: Exceptions, Context Managers & Concurrency": [
+      "try/except/else/finally Control Flow",
+      "Context Managers (with statement & __enter__/__exit__)",
+      "Global Interpreter Lock (GIL) & Threading vs Multiprocessing",
+      "asyncio, Coroutines, and await"
+    ]
+  },
+  "c": {
+    "Unit 1: Types, Operators & Control Flow": [
+      "Data Types, Sizes, Signed vs Unsigned Integer Overflow",
+      "Operator Precedence, Associativity & Short-Circuiting",
+      "Bitwise Operators & Bit Masking",
+      "Storage Classes (auto, static, extern, register)",
+      "Preprocessor Macros, #include, and Conditional Compilation"
+    ],
+    "Unit 2: Pointers & Arrays": [
+      "Pointer Arithmetic & Array Decay",
+      "Pointers to Pointers & Function Pointers",
+      "const Pointers vs Pointers to const",
+      "Strings, Null Terminators, and Buffer Safety",
+      "Multi-Dimensional Arrays in Memory (Row-Major)"
+    ],
+    "Unit 3: Dynamic Memory & Memory Layout": [
+      "Stack vs Heap vs Data/BSS Segments",
+      "malloc, calloc, realloc, and free",
+      "Dangling Pointers, Memory Leaks & Double Free",
+      "Undefined Behavior & Strict Aliasing"
+    ],
+    "Unit 4: Structs, Unions & File I/O": [
+      "Structures, Alignment, and Struct Padding",
+      "Unions, Bitfields, and Endianness",
+      "typedef & Enumerations",
+      "Buffered File I/O (fopen, fread, fwrite, fseek)"
+    ]
+  },
+  "cpp": {
+    "Unit 1: Modern C++ Foundations": [
+      "References vs Pointers & const Correctness",
+      "auto, Range-Based for, and Type Deduction",
+      "Namespaces, Function Overloading & Inline Functions",
+      "constexpr, enum class, and nullptr"
+    ],
+    "Unit 2: OOP, Constructors & Polymorphism": [
+      "Constructors, Destructors & Initialization Lists",
+      "Copy Constructor, Copy Assignment & Rule of Three/Five",
+      "Virtual Functions, vtable & Dynamic Dispatch",
+      "Pure Virtual Functions, Abstract Classes & Virtual Destructors",
+      "Diamond Problem & Virtual Inheritance"
+    ],
+    "Unit 3: Resource Management & Move Semantics": [
+      "RAII (Resource Acquisition Is Initialization)",
+      "Lvalues, Rvalues, and Move Semantics (std::move)",
+      "Smart Pointers (unique_ptr, shared_ptr, weak_ptr)",
+      "Exception Safety Guarantees"
+    ],
+    "Unit 4: Templates & STL": [
+      "Function & Class Templates and Specialization",
+      "STL Containers (vector, deque, list, map, unordered_map)",
+      "Iterators & Iterator Invalidation Rules",
+      "STL Algorithms & Lambda Captures"
+    ]
+  },
+  "os": {
+    "Unit 1: Processes & Threads": [
+      "Process States & Process Control Block (PCB)",
+      "Context Switching & fork()/exec() Lifecycle",
+      "User-Level vs Kernel-Level Threads",
+      "Inter-Process Communication (Pipes, Shared Memory, Signals)"
+    ],
+    "Unit 2: CPU Scheduling": [
+      "Preemptive vs Non-Preemptive Scheduling",
+      "FCFS, SJF, and Shortest Remaining Time First (SRTF)",
+      "Round Robin & Time Quantum Trade-offs",
+      "Priority Scheduling, Starvation & Aging",
+      "Multi-Level Feedback Queues (MLFQ)"
+    ],
+    "Unit 3: Synchronization & Deadlocks": [
+      "Race Conditions & Critical Section Requirements",
+      "Mutexes, Binary/Counting Semaphores & Monitors",
+      "Classic Problems (Producer-Consumer, Dining Philosophers)",
+      "Deadlock Conditions (Coffman Conditions)",
+      "Banker's Algorithm & Deadlock Recovery"
+    ],
+    "Unit 4: Memory Management & Virtual Memory": [
+      "Contiguous Allocation & Internal vs External Fragmentation",
+      "Paging, Page Tables, and TLB Performance",
+      "Demand Paging & Page Fault Handling",
+      "Page Replacement (FIFO, LRU, Optimal, Belady's Anomaly)",
+      "Thrashing & Working Set Model"
+    ],
+    "Unit 5: Storage & File Systems": [
+      "Inodes, Directory Structures & Hard vs Soft Links",
+      "File Allocation (Contiguous, Linked, Indexed)",
+      "Disk Scheduling (SSTF, SCAN, C-SCAN)"
+    ]
+  },
+  "system-structure": {
+    "Unit 1: Data Representation & Digital Logic": [
+      "Two's Complement & Binary Arithmetic",
+      "IEEE 754 Floating-Point Representation",
+      "Boolean Algebra, Logic Gates & K-Maps",
+      "Combinational Circuits (MUX, Decoder, ALU)",
+      "Sequential Circuits (Flip-Flops, Registers, Counters)"
+    ],
+    "Unit 2: Instruction Set Architecture (ISA)": [
+      "RISC vs CISC Architecture Trade-offs",
+      "Addressing Modes (Immediate, Direct, Indirect, Indexed)",
+      "Instruction Cycle (Fetch, Decode, Execute)",
+      "Stack Frames, Calling Conventions & Little/Big Endian"
+    ],
+    "Unit 3: CPU Organization & Pipelining": [
+      "Datapath & Hardwired vs Microprogrammed Control",
+      "Instruction Pipelining & Speedup Calculation",
+      "Pipeline Hazards (Structural, Data, Control)",
+      "Forwarding (Bypassing) & Branch Prediction"
+    ],
+    "Unit 4: Memory Hierarchy & I/O Systems": [
+      "Locality of Reference (Temporal & Spatial)",
+      "Cache Mapping (Direct, Associative, Set-Associative)",
+      "Write Policies (Write-Through vs Write-Back) & AMAT",
+      "Programmed I/O, Interrupts, and DMA"
+    ]
+  },
+  "html": {
+    "Unit 1: Document Structure & Semantics": [
+      "DOCTYPE, Head Metadata & Viewport Configuration",
+      "Semantic Landmarks (header, nav, main, article, section, aside)",
+      "Heading Hierarchy & Document Outline",
+      "Inline vs Block vs Void Elements"
+    ],
+    "Unit 2: Forms, Validation & Interactive Elements": [
+      "Form Controls, Labels & Accessible Grouping (fieldset/legend)",
+      "HTML5 Input Types & Native Constraint Validation",
+      "GET vs POST Form Submission & enctype",
+      "Native Interactive Elements (details, summary, dialog)"
+    ],
+    "Unit 3: Media, Links & Tables": [
+      "Responsive Images (srcset, sizes, picture) & Lazy Loading",
+      "Hyperlinks, Relative URLs & rel='noopener noreferrer'",
+      "Accessible Data Tables (thead, tbody, th scope, caption)",
+      "Audio, Video, Track Captions & SVG Embedding"
+    ],
+    "Unit 4: Accessibility (A11y) & Performance": [
+      "ARIA Roles, States & Live Regions",
+      "Keyboard Navigation, Focus Order & tabindex",
+      "Script Loading (async vs defer vs module)",
+      "DOM Tree Parsing & Render-Blocking Resources"
+    ]
+  },
+  "mysql": {
+    "Unit 1: Querying, Filtering & Joins": [
+      "SQL Clause Execution Order (FROM to LIMIT)",
+      "INNER, LEFT, RIGHT, and SELF JOINs",
+      "NULL Handling (IS NULL, COALESCE, Three-Valued Logic)",
+      "GROUP BY, HAVING vs WHERE & Aggregate Functions",
+      "Subqueries, Correlated Subqueries & EXISTS vs IN"
+    ],
+    "Unit 2: Advanced SQL & Window Functions": [
+      "Common Table Expressions (CTEs & Recursive CTEs)",
+      "Window Functions (ROW_NUMBER, RANK, DENSE_RANK, LAG/LEAD)",
+      "UNION vs UNION ALL & Set Operations",
+      "CASE Expressions & Conditional Aggregation"
+    ],
+    "Unit 3: Schema, Data Types & Constraints": [
+      "InnoDB vs MyISAM Storage Engines",
+      "Data Types (VARCHAR vs CHAR, DECIMAL vs FLOAT, DATETIME vs TIMESTAMP)",
+      "AUTO_INCREMENT, UNIQUE, CHECK & ON DELETE CASCADE",
+      "Triggers, Stored Procedures & Views"
+    ],
+    "Unit 4: Indexing, Transactions & Optimization": [
+      "Composite Indexes & Leftmost Prefix Rule",
+      "Covering Indexes & EXPLAIN Query Plans",
+      "InnoDB Isolation Levels & Phantom Reads",
+      "Locking (SELECT ... FOR UPDATE) & Deadlocks"
+    ]
+  }
+}

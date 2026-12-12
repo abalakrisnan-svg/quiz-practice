@@ -1,0 +1,206 @@
+[
+  {
+    "id": "html-1",
+    "unit": "Unit 4: Accessibility (A11y) & Performance",
+    "topic": "Script Loading (async vs defer vs module)",
+    "type": "diagram",
+    "question": "In the HTML parsing timeline below, which `<script>` attribute downloads in parallel with HTML parsing and GUARANTEES execution in document order right before `DOMContentLoaded`?",
+    "code": null,
+    "diagram": "<svg viewBox='0 0 540 150' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Script loading timeline comparing standard, async, and defer'><text x='12' y='34' font-size='12' font-weight='700' fill='#334155'>Standard</text><rect x='92' y='18' width='110' height='22' rx='4' fill='#DBEAFE' stroke='#2563EB'/><text x='147' y='33' text-anchor='middle' font-size='11' fill='#1E3A8A'>Parse HTML</text><rect x='206' y='18' width='80' height='22' rx='4' fill='#FEF3C7' stroke='#D97706'/><text x='246' y='33' text-anchor='middle' font-size='11' fill='#92400E'>Fetch</text><rect x='290' y='18' width='70' height='22' rx='4' fill='#FEE2E2' stroke='#DC2626'/><text x='325' y='33' text-anchor='middle' font-size='11' fill='#991B1B'>Execute</text><rect x='364' y='18' width='150' height='22' rx='4' fill='#DBEAFE' stroke='#2563EB'/><text x='439' y='33' text-anchor='middle' font-size='11' fill='#1E3A8A'>Resume Parse</text><text x='12' y='82' font-size='12' font-weight='700' fill='#334155'>async</text><rect x='92' y='62' width='175' height='22' rx='4' fill='#DBEAFE' stroke='#2563EB'/><rect x='170' y='86' width='95' height='14' rx='3' fill='#FEF3C7' stroke='#D97706'/><text x='217' y='97' text-anchor='middle' font-size='10' fill='#92400E'>Fetch parallel</text><rect x='271' y='62' width='70' height='22' rx='4' fill='#FEE2E2' stroke='#DC2626'/><text x='306' y='77' text-anchor='middle' font-size='11' fill='#991B1B'>Pause+Run</text><rect x='345' y='62' width='169' height='22' rx='4' fill='#DBEAFE' stroke='#2563EB'/><text x='12' y='132' font-size='12' font-weight='700' fill='#065F46'>( ? )</text><rect x='92' y='114' width='340' height='22' rx='4' fill='#DBEAFE' stroke='#2563EB'/><text x='262' y='129' text-anchor='middle' font-size='11' fill='#1E3A8A'>Parse HTML uninterrupted</text><rect x='170' y='138' width='110' height='10' rx='3' fill='#FEF3C7'/><rect x='436' y='114' width='78' height='22' rx='4' fill='#ECFDF5' stroke='#059669' stroke-width='2'/><text x='475' y='129' text-anchor='middle' font-size='11' font-weight='700' fill='#065F46'>Run in order</text></svg>",
+    "options": [
+      "defer",
+      "async",
+      "nomodule",
+      "preload"
+    ],
+    "answerIndex": 0,
+    "explanation": "`defer` downloads the script asynchronously while HTML parsing continues uninterrupted, then executes deferred scripts in document order after the DOM is parsed and right before `DOMContentLoaded`."
+  },
+  {
+    "id": "html-2",
+    "unit": "Unit 2: Forms, Validation & Interactive Elements",
+    "topic": "Form Controls, Labels & Accessible Grouping (fieldset/legend)",
+    "type": "code",
+    "question": "Why does clicking the button inside this `<form>` accidentally reload the page?",
+    "code": "<form action=\"/submit\">\n  <input name=\"topic\" required />\n  <button onclick=\"addTag()\">Add Tag</button>\n</form>",
+    "diagram": null,
+    "options": [
+      "A `<button>` inside a `<form>` defaults to `type=\"submit\"` unless `type=\"button\"` is explicitly specified",
+      "`onclick` attributes automatically trigger a page refresh in HTML5",
+      "The `required` attribute forces immediate form submission",
+      "HTML forms only allow `<input type=\"button\">`, never `<button>`"
+    ],
+    "answerIndex": 0,
+    "explanation": "The default `type` of `<button>` is `submit`! For any non-submitting action button inside a `<form>`, always write `<button type=\"button\">`."
+  },
+  {
+    "id": "html-3",
+    "unit": "Unit 3: Media, Links & Tables",
+    "topic": "Hyperlinks, Relative URLs & rel='noopener noreferrer'",
+    "type": "why",
+    "question": "Why should `<a href=\"https://external.example\" target=\"_blank\">` include `rel=\"noopener noreferrer\"`?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "It prevents the newly opened tab from accessing `window.opener` (tabnabbing) and avoids leaking referrer URL details",
+      "It forces the external link to open inside the current iframe",
+      "Without it, browsers refuse to open HTTPS links in new tabs",
+      "It caches the external webpage inside the local Service Worker"
+    ],
+    "answerIndex": 0,
+    "explanation": "Without `noopener`, legacy browsers expose `window.opener` to the opened page, allowing it to redirect your original tab to a phishing page. `noreferrer` also strips the `Referer` HTTP header."
+  },
+  {
+    "id": "html-4",
+    "unit": "Unit 1: Document Structure & Semantics",
+    "topic": "Semantic Landmarks (header, nav, main, article, section, aside)",
+    "type": "scenario",
+    "question": "A developer uses `<div class=\"btn\" onclick=\"save()\">Save</div>` instead of `<button type=\"button\">Save</button>`. What breaks for users right away?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Keyboard Tab focus, Enter/Space activation, and screen-reader button role are all lost unless re-implemented manually",
+      "Click events do not fire on `<div>` elements in HTML5",
+      "CSS `padding` and `border-radius` do not apply to `<div>`",
+      "The browser strips `onclick` handlers from `<div>` tags"
+    ],
+    "answerIndex": 0,
+    "explanation": "Native `<button>` provides built-in keyboard focusability, Space/Enter activation, disabled state handling, and ARIA role='button' out of the box."
+  },
+  {
+    "id": "html-5",
+    "unit": "Unit 1: Document Structure & Semantics",
+    "topic": "DOCTYPE, Head Metadata & Viewport Configuration",
+    "type": "conceptual",
+    "question": "What happens if you omit `<!DOCTYPE html>` at the top of an HTML document?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Browsers fall back into Quirks Mode, causing inconsistent legacy CSS box-model and layout rendering",
+      "The browser refuses to parse `<script>` tags",
+      "HTML5 semantic tags like `<main>` are automatically deleted from the DOM",
+      "UTF-8 characters cannot be displayed"
+    ],
+    "answerIndex": 0,
+    "explanation": "`<!DOCTYPE html>` is not an HTML tag — it switches browsers into Standards Mode so CSS layout and box-model sizing behave consistently across engines."
+  },
+  {
+    "id": "html-6",
+    "unit": "Unit 3: Media, Links & Tables",
+    "topic": "Accessible Data Tables (thead, tbody, th scope, caption)",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about HTML accessibility and semantic markup.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Decorative icons/images should have verbose `alt` descriptions like `alt=\"decorative blue arrow icon\"`",
+      "Informative images require concise `alt` text conveying the image's meaning",
+      "Purely decorative images should use an empty attribute `alt=\"\"` so screen readers skip them",
+      "Associating `<label for=\"email\">` with `<input id=\"email\">` expands the clickable tap target and aids screen readers"
+    ],
+    "answerIndex": 0,
+    "explanation": "Purely decorative images should have `alt=\"\"` (empty string, NOT omitted!) so assistive technologies ignore them rather than announcing noisy filler or reading raw filenames."
+  },
+  {
+    "id": "html-7",
+    "unit": "Unit 2: Forms, Validation & Interactive Elements",
+    "topic": "GET vs POST Form Submission & enctype",
+    "type": "conceptual",
+    "question": "Which `enctype` attribute is required on an HTML `<form method=\"post\">` when uploading binary files via `<input type=\"file\">`?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "multipart/form-data",
+      "application/x-www-form-urlencoded",
+      "text/plain",
+      "application/octet-stream"
+    ],
+    "answerIndex": 0,
+    "explanation": "The default `application/x-www-form-urlencoded` only sends the filename string, not the file bytes. `enctype=\"multipart/form-data\"` encodes each form field and binary file payload in separate MIME parts."
+  },
+  {
+    "id": "html-8",
+    "unit": "Unit 4: Accessibility (A11y) & Performance",
+    "topic": "Keyboard Navigation, Focus Order & tabindex",
+    "type": "why",
+    "question": "Why do accessibility guidelines strongly discourage positive `tabindex` values (like `tabindex=\"3\"`)?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Positive values hijack the natural DOM tab order, jumping keyboard users erratically across the page and creating maintenance bugs",
+      "Positive `tabindex` values prevent an element from receiving mouse clicks",
+      "Browsers treat `tabindex=\"1\"` as disabled",
+      "`tabindex=\"0\"` is invalid HTML5"
+    ],
+    "answerIndex": 0,
+    "explanation": "Stick to natural DOM order, `tabindex=\"0\"` (include in natural order), and `tabindex=\"-1\"` (programmatically focusable via JS only). Positive integers override natural flow and break predictability."
+  },
+  {
+    "id": "html-9",
+    "unit": "Unit 1: Document Structure & Semantics",
+    "topic": "Inline vs Block vs Void Elements",
+    "type": "code",
+    "question": "How does an HTML5 browser parse this invalid nesting snippet into the DOM?",
+    "code": "<p>First paragraph <div>Inside div</div> after</p>",
+    "diagram": null,
+    "options": [
+      "The browser automatically closes `<p>` before `<div>`, making `<div>` a sibling rather than a child of `<p>`",
+      "The browser nests `<div>` neatly inside `<p>`",
+      "The browser throws a fatal XML syntax error and stops rendering",
+      "The `<div>` tag is completely stripped and ignored"
+    ],
+    "answerIndex": 0,
+    "explanation": "In HTML, `<p>` can only contain phrasing (inline) content. Encountering a block element like `<div>` implicitly closes the open `<p>`, leaving `<div>` as a sibling and creating a stray empty `</p>`."
+  },
+  {
+    "id": "html-10",
+    "unit": "Unit 3: Media, Links & Tables",
+    "topic": "Responsive Images (srcset, sizes, picture) & Lazy Loading",
+    "type": "scenario",
+    "question": "You want to serve a cropped square photo on narrow phones (`< 600px`) and a wide landscape photo on desktop screens (art direction). Which HTML feature is designed specifically for this?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "The `<picture>` element with `<source media=\"...\" srcset=\"...\">` and a fallback `<img>`",
+      "Setting `loading=\"lazy\"` on a standard `<img>` tag",
+      "Using two `src` attributes on a single `<img>` tag",
+      "Adding `role=\"img\"` to a `<div>`"
+    ],
+    "answerIndex": 0,
+    "explanation": "`srcset` alone lets the browser pick resolution variants of the same image. `<picture>` with `<source media>` guarantees art-direction switching (or modern format fallback like AVIF/WebP -> JPEG)."
+  },
+  {
+    "id": "html-11",
+    "unit": "Unit 2: Forms, Validation & Interactive Elements",
+    "topic": "Native Interactive Elements (details, summary, dialog)",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about native `<details>` and `<dialog>` elements.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "`<details>` requires custom JavaScript to toggle open and closed",
+      "`<summary>` provides the visible clickable disclosure heading for `<details>`",
+      "`dialog.showModal()` displays a modal in the browser's top layer with a `::backdrop` pseudo-element",
+      "Pressing Escape closes a modal opened via `dialog.showModal()` by default"
+    ],
+    "answerIndex": 0,
+    "explanation": "`<details>` + `<summary>` works natively with zero JavaScript — browsers handle keyboard interaction, click toggling, and expanded/collapsed ARIA state automatically."
+  },
+  {
+    "id": "html-12",
+    "unit": "Unit 4: Accessibility (A11y) & Performance",
+    "topic": "ARIA Roles, States & Live Regions",
+    "type": "conceptual",
+    "question": "When updating a quiz score banner or toast notification dynamically with JavaScript, which HTML/ARIA attribute announces the update politely to screen readers without stealing keyboard focus?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "`aria-live=\"polite\"` (or `role=\"status\"`)",
+      "`aria-hidden=\"true\"`",
+      "`tabindex=\"1\"`",
+      "`aria-controls=\"body\"`"
+    ],
+    "answerIndex": 0,
+    "explanation": "`aria-live=\"polite\"` tells assistive technology to announce text changes inside that region once the user is idle, preserving their current focus position."
+  }
+]

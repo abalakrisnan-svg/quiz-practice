@@ -1,0 +1,206 @@
+[
+  {
+    "id": "c-1",
+    "unit": "Unit 2: Pointers & Arrays",
+    "topic": "Pointer Arithmetic & Array Decay",
+    "type": "code",
+    "question": "What does the following C program print?",
+    "code": "#include <stdio.h>\nint main(void) {\n    int arr[] = {10, 20, 30, 40};\n    int *p = arr + 1;\n    printf(\"%d %d\\n\", p[2], *(p - 1));\n    return 0;\n}",
+    "diagram": null,
+    "options": [
+      "40 10",
+      "30 10",
+      "40 20",
+      "30 20"
+    ],
+    "answerIndex": 0,
+    "explanation": "`arr + 1` points to `arr[1]` (value 20). `p[2]` is `*(p + 2)` which is `arr[3]` (40), and `*(p - 1)` is `arr[0]` (10)."
+  },
+  {
+    "id": "c-2",
+    "unit": "Unit 4: Structs, Unions & File I/O",
+    "topic": "Structures, Alignment, and Struct Padding",
+    "type": "diagram",
+    "question": "On a 64-bit system where `char` is 1 byte (align 1) and `int` is 4 bytes (align 4), why is `sizeof(struct S)` equal to 12 bytes instead of 6?",
+    "code": "struct S { char a; int b; char c; };",
+    "diagram": "<svg viewBox='0 0 540 112' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Struct memory layout showing 1 byte a, 3 bytes pad, 4 bytes b, 1 byte c, 3 bytes trailing pad'><rect x='14' y='28' width='42' height='46' fill='#DBEAFE' stroke='#2563EB' stroke-width='2'/><text x='35' y='56' text-anchor='middle' font-size='13' font-weight='700' fill='#1E3A8A'>a (1)</text><rect x='56' y='28' width='126' height='46' fill='#F1F5F9' stroke='#94A3B8' stroke-width='1.5' stroke-dasharray='4 3'/><text x='119' y='56' text-anchor='middle' font-size='12' font-weight='600' fill='#64748B'>pad (3B)</text><rect x='182' y='28' width='168' height='46' fill='#ECFDF5' stroke='#059669' stroke-width='2'/><text x='266' y='56' text-anchor='middle' font-size='13' font-weight='700' fill='#065F46'>int b (4B)</text><rect x='350' y='28' width='42' height='46' fill='#DBEAFE' stroke='#2563EB' stroke-width='2'/><text x='371' y='56' text-anchor='middle' font-size='13' font-weight='700' fill='#1E3A8A'>c (1)</text><rect x='392' y='28' width='126' height='46' fill='#F1F5F9' stroke='#94A3B8' stroke-width='1.5' stroke-dasharray='4 3'/><text x='455' y='56' text-anchor='middle' font-size='12' font-weight='600' fill='#64748B'>tail pad (3B)</text><text x='14' y='96' font-size='11' fill='#475569'>0</text><text x='182' y='96' font-size='11' fill='#475569'>4</text><text x='350' y='96' font-size='11' fill='#475569'>8</text><text x='505' y='96' font-size='11' fill='#475569'>12</text></svg>",
+    "options": [
+      "`b` must start on a 4-byte boundary (3B pad), and total struct size must be a multiple of 4 so arrays of `struct S` keep every `b` aligned",
+      "Every `char` inside a C struct is automatically promoted to a 4-byte `int`",
+      "The C compiler adds 6 bytes of hidden metadata to track struct allocation",
+      "Structs always reserve 4 bytes for a virtual method table pointer"
+    ],
+    "answerIndex": 0,
+    "explanation": "CPU alignment rules place `int b` at offset 4 (adding 3 padding bytes after `a`) and pad the end to 12 bytes (a multiple of the strictest member alignment, 4) so consecutive elements in `struct S arr[10]` stay aligned."
+  },
+  {
+    "id": "c-3",
+    "unit": "Unit 3: Dynamic Memory & Memory Layout",
+    "topic": "Dangling Pointers, Memory Leaks & Double Free",
+    "type": "code",
+    "question": "What serious bug exists in the function below?",
+    "code": "int *make_value(void) {\n    int x = 42;\n    return &x;\n}",
+    "diagram": null,
+    "options": [
+      "It returns a dangling pointer to a local stack variable whose lifetime ends when the function returns",
+      "It causes a memory leak because `x` was never freed with `free()`",
+      "The `&` operator cannot be applied to integer variables",
+      "It fails to compile because `42` is not an unsigned literal"
+    ],
+    "answerIndex": 0,
+    "explanation": "`x` has automatic storage duration on the stack frame of `make_value`. Once the function returns, that stack frame is invalid and dereferencing the returned pointer is undefined behavior."
+  },
+  {
+    "id": "c-4",
+    "unit": "Unit 1: Types, Operators & Control Flow",
+    "topic": "Preprocessor Macros, #include, and Conditional Compilation",
+    "type": "code",
+    "question": "What does the following C snippet print due to macro text substitution?",
+    "code": "#define SQUARE(x) x * x\nint main(void) {\n    printf(\"%d\\n\", SQUARE(2 + 3));\n    return 0;\n}",
+    "diagram": null,
+    "options": [
+      "11",
+      "25",
+      "10",
+      "Compile error"
+    ],
+    "answerIndex": 0,
+    "explanation": "The preprocessor expands `SQUARE(2 + 3)` literally to `2 + 3 * 2 + 3`. By operator precedence, `3 * 2 = 6`, so `2 + 6 + 3 = 11`. Always parenthesize macro arguments and bodies: `((x) * (x))`."
+  },
+  {
+    "id": "c-5",
+    "unit": "Unit 2: Pointers & Arrays",
+    "topic": "Pointer Arithmetic & Array Decay",
+    "type": "why",
+    "question": "Why does `sizeof(arr)` inside `void fn(int arr[])` evaluate to 8 (on 64-bit) instead of the full byte size of the passed array?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "In C, array parameters decay to a pointer (`int *arr`), so `sizeof` measures the pointer size, not the array",
+      "C truncates arrays to 2 integers when passed by value",
+      "`sizeof` only counts initialized elements in a function",
+      "Arrays passed to functions are always copied onto the heap as 8-byte handles"
+    ],
+    "answerIndex": 0,
+    "explanation": "In a function parameter list, `int arr[]` is syntactic sugar for `int *arr`. That is why C functions taking arrays almost always accept a separate `size_t len` parameter."
+  },
+  {
+    "id": "c-6",
+    "unit": "Unit 1: Types, Operators & Control Flow",
+    "topic": "Storage Classes (auto, static, extern, register)",
+    "type": "code",
+    "question": "What does calling `counter()` three times print?",
+    "code": "void counter(void) {\n    static int n = 0;\n    n++;\n    printf(\"%d \", n);\n}",
+    "diagram": null,
+    "options": [
+      "1 2 3",
+      "1 1 1",
+      "0 1 2",
+      "Undefined garbage values"
+    ],
+    "answerIndex": 0,
+    "explanation": "A `static` local variable is initialized once before program execution (or first call) and persists in static memory across function calls, while remaining scoped inside `counter`."
+  },
+  {
+    "id": "c-7",
+    "unit": "Unit 3: Dynamic Memory & Memory Layout",
+    "topic": "malloc, calloc, realloc, and free",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about dynamic memory functions in C.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "`malloc(n)` zero-initializes all allocated bytes automatically",
+      "`calloc(count, size)` initializes the allocated memory bits to zero",
+      "Calling `free(NULL)` is explicitly safe and performs no action",
+      "`realloc` may return NULL on failure while leaving the original memory block intact"
+    ],
+    "answerIndex": 0,
+    "explanation": "`malloc` leaves the allocated memory uninitialized (indeterminate contents). Only `calloc` zero-initializes the memory."
+  },
+  {
+    "id": "c-8",
+    "unit": "Unit 2: Pointers & Arrays",
+    "topic": "const Pointers vs Pointers to const",
+    "type": "conceptual",
+    "question": "What does the declaration `const int *p` mean in C?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "`p` can be reassigned to point elsewhere, but you cannot modify the `int` value through `*p`",
+      "`p` cannot be reassigned to another address, but `*p` can be modified",
+      "Neither `p` nor `*p` can be modified",
+      "`p` points to an integer stored in read-only CPU registers"
+    ],
+    "answerIndex": 0,
+    "explanation": "Reading right-to-left: `p` is a pointer to a `const int`. So `p = &other;` is valid, while `*p = 5;` is a compile-time error. By contrast, `int * const p` makes the pointer itself constant."
+  },
+  {
+    "id": "c-9",
+    "unit": "Unit 2: Pointers & Arrays",
+    "topic": "Strings, Null Terminators, and Buffer Safety",
+    "type": "scenario",
+    "question": "You declare `char s[5] = \"hello\";` and pass `s` to `printf(\"%s\", s);`. Why is this a bug?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "\"hello\" needs 6 bytes including the `'\\0'` terminator, so `s` has no null terminator and `printf` reads past the buffer",
+      "String literals cannot initialize `char` arrays in C",
+      "`printf` requires `%c` for arrays of length 5",
+      "The compiler automatically shrinks the string to \"hell\""
+    ],
+    "answerIndex": 0,
+    "explanation": "C strings are null-terminated. `char s[5] = \"hello\"` fits the 5 letters with no room for `'\\0'`, causing `printf(\"%s\")` to read out of bounds (undefined behavior). Always reserve `len + 1` bytes or write `char s[] = \"hello\";`."
+  },
+  {
+    "id": "c-10",
+    "unit": "Unit 1: Types, Operators & Control Flow",
+    "topic": "Bitwise Operators & Bit Masking",
+    "type": "conceptual",
+    "question": "For a positive integer `n`, what does the classic bitwise expression `(n & (n - 1)) == 0` test?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Whether `n` is an exact power of two",
+      "Whether `n` is an odd number",
+      "Whether `n` has an even number of set bits",
+      "Whether `n` is divisible by 4"
+    ],
+    "answerIndex": 0,
+    "explanation": "Subtracting 1 flips the lowest set bit to 0 and all lower bits to 1. ANDing with `n` clears that lowest set bit. If the result is 0 (for `n > 0`), `n` had exactly one set bit, meaning it is a power of two."
+  },
+  {
+    "id": "c-11",
+    "unit": "Unit 4: Structs, Unions & File I/O",
+    "topic": "Unions, Bitfields, and Endianness",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about `union` types in C.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "A union's size equals the sum of the sizes of all its members",
+      "All members of a union start at the same base memory address",
+      "Only one member of a union holds an active value at a time",
+      "Unions are often paired with an enum tag to build tagged variants"
+    ],
+    "answerIndex": 0,
+    "explanation": "Because union members overlap in the same memory location, a union's size is at least the size of its LARGEST member (rounded up for alignment), not the sum of all members."
+  },
+  {
+    "id": "c-12",
+    "unit": "Unit 1: Types, Operators & Control Flow",
+    "topic": "Operator Precedence, Associativity & Short-Circuiting",
+    "type": "code",
+    "question": "What are the values of `a` and `b` after this C snippet runs?",
+    "code": "int a = 0, b = 5;\nif (a && ++b) {\n    a = 1;\n}\nprintf(\"%d %d\", a, b);",
+    "diagram": null,
+    "options": [
+      "0 5",
+      "0 6",
+      "1 6",
+      "1 5"
+    ],
+    "answerIndex": 0,
+    "explanation": "Logical AND (`&&`) short-circuits: because `a` is 0 (false), the right-hand operand `++b` is never evaluated, so `b` stays 5 and `a` stays 0."
+  }
+]

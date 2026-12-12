@@ -1,0 +1,206 @@
+[
+  {
+    "id": "dbms-1",
+    "unit": "Unit 1: Database Architecture & ER Modeling",
+    "topic": "Entity-Relationship (ER) & Extended ER Diagrams",
+    "type": "diagram",
+    "question": "Examine the ER diagram below. Why is Dependent drawn with a double rectangle and connected via a double diamond?",
+    "code": null,
+    "diagram": "<svg viewBox='0 0 540 160' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='ER diagram showing Employee linked to weak entity Dependent'><rect x='18' y='48' width='132' height='64' rx='6' fill='#EFF6FF' stroke='#2563EB' stroke-width='2.5'/><text x='84' y='85' text-anchor='middle' font-size='15' font-weight='700' fill='#1E3A8A'>EMPLOYEE</text><line x1='150' y1='80' x2='208' y2='80' stroke='#334155' stroke-width='2'/><text x='176' y='70' text-anchor='middle' font-size='13' font-weight='700' fill='#0F172A'>1</text><polygon points='270,38 332,80 270,122 208,80' fill='#FEF3C7' stroke='#D97706' stroke-width='2.5'/><polygon points='270,46 322,80 270,114 218,80' fill='none' stroke='#D97706' stroke-width='1.5'/><text x='270' y='85' text-anchor='middle' font-size='13' font-weight='700' fill='#92400E'>HAS</text><line x1='332' y1='76' x2='384' y2='76' stroke='#334155' stroke-width='2'/><line x1='332' y1='84' x2='384' y2='84' stroke='#334155' stroke-width='2'/><text x='358' y='67' text-anchor='middle' font-size='13' font-weight='700' fill='#0F172A'>N</text><rect x='384' y='44' width='138' height='72' rx='6' fill='#ECFDF5' stroke='#059669' stroke-width='2.5'/><rect x='390' y='50' width='126' height='60' rx='4' fill='none' stroke='#059669' stroke-width='1.5'/><text x='453' y='85' text-anchor='middle' font-size='15' font-weight='700' fill='#065F46'>DEPENDENT</text></svg>",
+    "options": [
+      "Dependent is a weak entity that lacks its own full primary key and relies on Employee for identification",
+      "Dependent participates in a many-to-many recursive relationship with Employee",
+      "Dependent is a derived attribute computed dynamically from Employee records",
+      "Dependent has optional participation and can exist independently without an Employee"
+    ],
+    "answerIndex": 0,
+    "explanation": "A double rectangle denotes a weak entity set and a double diamond denotes its identifying relationship. Its primary key combines the owner entity's primary key with its own partial key, and the double line indicates total participation."
+  },
+  {
+    "id": "dbms-2",
+    "unit": "Unit 3: Normalization & Schema Design",
+    "topic": "Boyce-Codd Normal Form (BCNF)",
+    "type": "conceptual",
+    "question": "Relation R(A, B, C) has functional dependencies AB -> C and C -> B. Which statement accurately describes its highest normal form?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "R is in 3NF but NOT in BCNF",
+      "R is in BCNF because AB is a candidate key",
+      "R is only in 1NF due to a partial dependency",
+      "R is in 2NF but violates 3NF because C -> B is transitive"
+    ],
+    "answerIndex": 0,
+    "explanation": "Candidate keys are AB and AC, so A, B, and C are all prime attributes. Every FD either has a superkey on the LHS (AB -> C) or a prime attribute on the RHS (C -> B), satisfying 3NF. However, C -> B violates BCNF because C is not a superkey."
+  },
+  {
+    "id": "dbms-3",
+    "unit": "Unit 4: Transactions, Concurrency & Recovery",
+    "topic": "Conflict & View Serializability",
+    "type": "code",
+    "question": "Consider this interleaved schedule of transactions T1 and T2. Is the schedule conflict-serializable?",
+    "code": "T1: R(X)        W(X)\nT2:      R(X)        W(X)\n\nTime -> 1    2    3    4",
+    "diagram": null,
+    "options": [
+      "No — the precedence graph has a cycle T1 -> T2 and T2 -> T1",
+      "Yes — it is conflict-equivalent to serial order T1 then T2",
+      "Yes — it is conflict-equivalent to serial order T2 then T1",
+      "Yes — reads never conflict with writes in the same schedule"
+    ],
+    "answerIndex": 0,
+    "explanation": "T1's R(X) precedes T2's W(X) creating edge T1 -> T2, while T2's R(X) precedes T1's W(X) creating edge T2 -> T1. A cycle in the precedence graph proves the schedule is not conflict-serializable."
+  },
+  {
+    "id": "dbms-4",
+    "unit": "Unit 4: Transactions, Concurrency & Recovery",
+    "topic": "Write-Ahead Logging (WAL) & ARIES Recovery",
+    "type": "why",
+    "question": "Why must a Write-Ahead Log (WAL) record be flushed to stable storage BEFORE the corresponding modified data page is written to disk?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "So the database can undo uncommitted changes if a crash happens after the dirty page hits disk",
+      "To compress the data page before writing it to the buffer pool",
+      "Because indexes cannot be updated until the log file is completely full",
+      "To eliminate the need for redo recovery after a transaction commits"
+    ],
+    "answerIndex": 0,
+    "explanation": "Under a STEAL buffer policy, a dirty page from an uncommitted transaction may be flushed to disk early. Writing the undo log record to disk first guarantees the recovery manager can roll back that page if a crash occurs before commit."
+  },
+  {
+    "id": "dbms-5",
+    "unit": "Unit 5: Indexing & Query Processing",
+    "topic": "B-Tree & B+ Tree Indexing",
+    "type": "why",
+    "question": "Why do relational databases overwhelmingly prefer B+ trees over standard B-trees for disk-based indexes?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Internal nodes omit record pointers, giving higher fan-out (shorter tree) and linked leaves enable fast range scans",
+      "B+ trees never require node splits during insertions",
+      "B+ trees guarantee O(1) lookup time regardless of table size",
+      "B-trees cannot store duplicate or composite search keys"
+    ],
+    "answerIndex": 0,
+    "explanation": "Because B+ tree internal nodes store only keys and child pointers (no data pointers), more keys fit per disk page, increasing fan-out and lowering disk I/O. Sequentially linked leaf nodes also make range queries very fast."
+  },
+  {
+    "id": "dbms-6",
+    "unit": "Unit 2: Relational Model & Algebra",
+    "topic": "Relational Algebra (Select, Project, Join, Division)",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about relational algebra operations.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Projection (pi) preserves duplicate tuples in pure relational algebra",
+      "Natural join automatically matches attributes sharing the same name and removes duplicate join columns",
+      "Union requires both input relations to be union-compatible (same arity and compatible domains)",
+      "Division is useful for answering 'for all' queries such as students enrolled in every core course"
+    ],
+    "answerIndex": 0,
+    "explanation": "Pure relational algebra operates on mathematical sets, so projection automatically eliminates duplicate tuples. (SQL SELECT keeps duplicates unless DISTINCT is specified, because SQL uses bags/multisets.)"
+  },
+  {
+    "id": "dbms-7",
+    "unit": "Unit 4: Transactions, Concurrency & Recovery",
+    "topic": "Two-Phase Locking (2PL) & Deadlock Handling",
+    "type": "scenario",
+    "question": "A banking system uses basic (non-strict) Two-Phase Locking. Transaction T1 releases its exclusive lock on Account A right after updating it, T2 reads Account A, and then T1 aborts. What problem just occurred?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Cascading rollback caused by a dirty read; Strict 2PL prevents it by holding exclusive locks until commit/abort",
+      "Lost update; basic 2PL fails to ensure conflict serializability",
+      "Deadlock; T1 and T2 are permanently blocked waiting for each other",
+      "Phantom read; T2 saw a newly inserted row from a range query"
+    ],
+    "answerIndex": 0,
+    "explanation": "Basic 2PL guarantees conflict serializability but still allows cascading aborts if exclusive locks are released before commit. Strict 2PL solves this by holding all exclusive (write) locks until the transaction commits or aborts."
+  },
+  {
+    "id": "dbms-8",
+    "unit": "Unit 1: Database Architecture & ER Modeling",
+    "topic": "Three-Schema Architecture & Data Independence",
+    "type": "scenario",
+    "question": "A DBA replaces a heap file with a B+ tree index and moves tables to a new tablespace without altering any SQL queries in application code. What property is demonstrated?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Physical data independence",
+      "Logical data independence",
+      "Referential integrity",
+      "View serializability"
+    ],
+    "answerIndex": 0,
+    "explanation": "Physical data independence is the ability to change the internal (storage/indexing) schema without changing the conceptual schema or external application queries."
+  },
+  {
+    "id": "dbms-9",
+    "unit": "Unit 3: Normalization & Schema Design",
+    "topic": "Lossless Join & Dependency Preservation",
+    "type": "conceptual",
+    "question": "When decomposing relation R into R1 and R2, what sufficient condition guarantees a lossless join decomposition?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "The common attributes (R1 intersect R2) form a superkey of either R1 or R2",
+      "R1 and R2 have completely disjoint sets of attributes",
+      "R1 and R2 have the exact same number of attributes",
+      "Every functional dependency in R appears inside R1"
+    ],
+    "answerIndex": 0,
+    "explanation": "A binary decomposition of R into R1 and R2 is lossless if and only if (R1 ∩ R2) -> R1 or (R1 ∩ R2) -> R2 holds, meaning the shared attributes uniquely identify rows in at least one of the two tables."
+  },
+  {
+    "id": "dbms-10",
+    "unit": "Unit 2: Relational Model & Algebra",
+    "topic": "Primary, Candidate, Super, and Foreign Keys",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement regarding keys in the relational model.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "A foreign key can never contain NULL values under standard referential integrity",
+      "Every candidate key is a minimal superkey",
+      "A relation can have multiple candidate keys but only one chosen primary key",
+      "Adding any attribute to a superkey still yields a valid superkey"
+    ],
+    "answerIndex": 0,
+    "explanation": "A foreign key MAY contain NULL values (unless constrained with NOT NULL) when participation is optional; any non-null value must match an existing candidate/primary key in the referenced table."
+  },
+  {
+    "id": "dbms-11",
+    "unit": "Unit 3: Normalization & Schema Design",
+    "topic": "Attribute Closure & Candidate Key Discovery",
+    "type": "code",
+    "question": "Given R(A, B, C, D, E) and the functional dependencies below, what is the attribute closure (A, D)+?",
+    "code": "A -> B\nB -> C\nD -> E\nC -> A",
+    "diagram": null,
+    "options": [
+      "{A, B, C, D, E}",
+      "{A, B, D, E}",
+      "{A, C, D, E}",
+      "{A, B, C, D}"
+    ],
+    "answerIndex": 0,
+    "explanation": "Start with {A, D}. A -> B adds B; B -> C adds C; D -> E adds E. The closure is {A, B, C, D, E}, proving AD is a superkey (and in fact a candidate key)."
+  },
+  {
+    "id": "dbms-12",
+    "unit": "Unit 4: Transactions, Concurrency & Recovery",
+    "topic": "ACID Properties & Transaction States",
+    "type": "diagram",
+    "question": "In the transaction state diagram below, which state corresponds to the box labeled '?' right after the final statement executes but before commit is persisted?",
+    "code": null,
+    "diagram": "<svg viewBox='0 0 540 165' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Transaction state transition diagram'><defs><marker id='arr-db' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#475569'/></marker></defs><rect x='14' y='52' width='104' height='46' rx='8' fill='#EFF6FF' stroke='#2563EB' stroke-width='2'/><text x='66' y='80' text-anchor='middle' font-size='14' font-weight='700' fill='#1E3A8A'>Active</text><line x1='118' y1='75' x2='178' y2='75' stroke='#475569' stroke-width='2' marker-end='url(#arr-db)'/><rect x='182' y='48' width='146' height='54' rx='8' fill='#FEF3C7' stroke='#D97706' stroke-width='2.5' stroke-dasharray='5 3'/><text x='255' y='81' text-anchor='middle' font-size='18' font-weight='700' fill='#92400E'>?</text><line x1='328' y1='75' x2='392' y2='75' stroke='#475569' stroke-width='2' marker-end='url(#arr-db)'/><rect x='396' y='52' width='126' height='46' rx='8' fill='#ECFDF5' stroke='#059669' stroke-width='2'/><text x='459' y='80' text-anchor='middle' font-size='14' font-weight='700' fill='#065F46'>Committed</text><line x1='255' y1='102' x2='255' y2='128' stroke='#DC2626' stroke-width='2' marker-end='url(#arr-db)'/><text x='255' y='150' text-anchor='middle' font-size='13' font-weight='700' fill='#B91C1C'>Failed -> Aborted</text></svg>",
+    "options": [
+      "Partially Committed",
+      "Ready",
+      "Serialized",
+      "Checkpointed"
+    ],
+    "answerIndex": 0,
+    "explanation": "After a transaction executes its final statement, it enters Partially Committed. It only transitions to Committed once its commit log record is safely written to disk; a failure before then sends it to Failed and Aborted."
+  }
+]

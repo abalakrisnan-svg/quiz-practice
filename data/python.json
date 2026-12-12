@@ -1,0 +1,206 @@
+[
+  {
+    "id": "py-1",
+    "unit": "Unit 2: Functions, Scope & Closures",
+    "topic": "Default Mutable Argument Pitfalls",
+    "type": "code",
+    "question": "What is the exact output of the following Python snippet?",
+    "code": "def add_item(val, bucket=[]):\n    bucket.append(val)\n    return bucket\n\nprint(add_item(1))\nprint(add_item(2))",
+    "diagram": null,
+    "options": [
+      "[1] then [1, 2]",
+      "[1] then [2]",
+      "[1] then TypeError",
+      "[1, 2] then [1, 2]"
+    ],
+    "answerIndex": 0,
+    "explanation": "Default argument expressions are evaluated once at function definition time, not on every call. Both calls mutate the same list object unless you default to None and create a new list inside the function."
+  },
+  {
+    "id": "py-2",
+    "unit": "Unit 1: Core Data Model & Types",
+    "topic": "Shallow Copy vs Deep Copy",
+    "type": "diagram",
+    "question": "Look at the Python memory reference diagram created by `b = a.copy()`. After running `b[0].append(9)`, what is `a`?",
+    "code": null,
+    "diagram": "<svg viewBox='0 0 500 155' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Memory reference diagram showing shallow copy sharing inner list [1,2]'><defs><marker id='arr-py' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#334155'/></marker></defs><rect x='22' y='24' width='130' height='42' rx='8' fill='#EFF6FF' stroke='#2563EB' stroke-width='2'/><text x='87' y='50' text-anchor='middle' font-size='14' font-weight='700' fill='#1E3A8A'>a (outer list)</text><rect x='22' y='92' width='130' height='42' rx='8' fill='#ECFDF5' stroke='#059669' stroke-width='2'/><text x='87' y='118' text-anchor='middle' font-size='14' font-weight='700' fill='#065F46'>b (shallow copy)</text><line x1='152' y1='45' x2='276' y2='66' stroke='#2563EB' stroke-width='2.2' marker-end='url(#arr-py)'/><line x1='152' y1='113' x2='276' y2='86' stroke='#059669' stroke-width='2.2' marker-end='url(#arr-py)'/><rect x='282' y='48' width='190' height='58' rx='8' fill='#FEF3C7' stroke='#D97706' stroke-width='2.5'/><text x='377' y='73' text-anchor='middle' font-size='13' font-weight='600' fill='#92400E'>Shared Inner List [0]</text><text x='377' y='94' text-anchor='middle' font-size='15' font-weight='700' fill='#78350F'>[1, 2]</text></svg>",
+    "options": [
+      "[[1, 2, 9]]",
+      "[[1, 2]]",
+      "[[1, 2], 9]",
+      "Raises an AttributeError"
+    ],
+    "answerIndex": 0,
+    "explanation": "`list.copy()` creates a shallow copy: a new outer list whose elements still reference the exact same inner mutable lists. Mutating `b[0]` mutates the shared inner list seen by `a`."
+  },
+  {
+    "id": "py-3",
+    "unit": "Unit 2: Functions, Scope & Closures",
+    "topic": "First-Class Functions, Lambdas & Closures",
+    "type": "code",
+    "question": "What does this Python closure code print?",
+    "code": "funcs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])",
+    "diagram": null,
+    "options": [
+      "[2, 2, 2]",
+      "[0, 1, 2]",
+      "[0, 0, 0]",
+      "NameError: name 'i' is not defined"
+    ],
+    "answerIndex": 0,
+    "explanation": "Python closures use late binding: the lambdas look up `i` when called, after the loop finishes with `i = 2`. To capture each value eagerly, bind it as a default argument: `lambda i=i: i`."
+  },
+  {
+    "id": "py-4",
+    "unit": "Unit 3: Iterators, Generators & Functional Tools",
+    "topic": "Generators, yield, and Lazy Evaluation",
+    "type": "why",
+    "question": "Why is a generator expression `(x * x for x in range(10_000_000))` preferred over a list comprehension when passing into `sum(...)`?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "It yields one value at a time in O(1) memory instead of materializing 10 million integers in RAM",
+      "Generators run in parallel across all CPU cores automatically",
+      "List comprehensions cannot be passed to built-in functions like sum()",
+      "Generators can be indexed by position in O(1) time"
+    ],
+    "answerIndex": 0,
+    "explanation": "Generators evaluate lazily, producing each element on demand and discarding it after `sum()` consumes it. This keeps memory usage constant rather than allocating a huge intermediate list."
+  },
+  {
+    "id": "py-5",
+    "unit": "Unit 5: Exceptions, Context Managers & Concurrency",
+    "topic": "Global Interpreter Lock (GIL) & Threading vs Multiprocessing",
+    "type": "scenario",
+    "question": "You write a pure-Python CPU-heavy prime number cruncher using 8 threads in CPython, yet it runs slightly SLOWER than 1 thread. What is the best fix?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Use `multiprocessing` (or a C extension that releases the GIL) so tasks run across multiple CPU cores",
+      "Increase the thread count from 8 to 64",
+      "Replace `threading` with `asyncio` coroutines",
+      "Wrap the loop in a `with` context manager"
+    ],
+    "answerIndex": 0,
+    "explanation": "CPython's GIL allows only one thread to execute Python bytecode at a time, so multi-threading helps I/O-bound workloads, not CPU-bound Python loops. Separate processes each have their own interpreter and GIL."
+  },
+  {
+    "id": "py-6",
+    "unit": "Unit 1: Core Data Model & Types",
+    "topic": "Mutable vs Immutable Objects & References",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about Python tuples and mutability.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "A tuple can NEVER contain an object whose internal state changes",
+      "A tuple containing a list cannot be used as a dictionary key because it is unhashable",
+      "Tuples support indexing, slicing, and unpacking",
+      "A single-element tuple requires a trailing comma, e.g. `(42,)`"
+    ],
+    "answerIndex": 0,
+    "explanation": "A tuple's own sequence of references is immutable (you cannot reassign `t[0]`), but if `t[0]` is a mutable list, you CAN mutate that list in place (`t[0].append(5)`)."
+  },
+  {
+    "id": "py-7",
+    "unit": "Unit 4: Object-Oriented Python",
+    "topic": "Inheritance, super(), and Method Resolution Order (MRO)",
+    "type": "code",
+    "question": "What does `D().who()` return given Python's C3 linearization MRO?",
+    "code": "class A:\n    def who(self): return 'A'\nclass B(A):\n    pass\nclass C(A):\n    def who(self): return 'C'\nclass D(B, C):\n    pass\n\nprint(D().who())",
+    "diagram": null,
+    "options": [
+      "C",
+      "A",
+      "B",
+      "Raises TypeError due to diamond ambiguity"
+    ],
+    "answerIndex": 0,
+    "explanation": "Python computes D's MRO via C3 linearization as `[D, B, C, A, object]`. Neither D nor B defines `who`, so Python checks C before the shared base class A, returning 'C'."
+  },
+  {
+    "id": "py-8",
+    "unit": "Unit 5: Exceptions, Context Managers & Concurrency",
+    "topic": "try/except/else/finally Control Flow",
+    "type": "conceptual",
+    "question": "In a `try / except / else / finally` block, when does the `else` clause execute?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Only when the `try` block finishes without raising any exception",
+      "Only when an exception is caught by `except`",
+      "Always, right after `finally` finishes",
+      "Only when an uncaught exception propagates out"
+    ],
+    "answerIndex": 0,
+    "explanation": "The `else` block runs exclusively if `try` completes cleanly without raising an exception (and before `finally`). Putting follow-up code in `else` avoids accidentally catching exceptions meant to surface."
+  },
+  {
+    "id": "py-9",
+    "unit": "Unit 1: Core Data Model & Types",
+    "topic": "Lists, Tuples, Sets, and Dictionaries",
+    "type": "code",
+    "question": "Why does `{True: 'yes', 1: 'one', 1.0: 'float'}` end up with length 1 in Python?",
+    "code": "d = {True: 'yes', 1: 'one', 1.0: 'float'}\nprint(len(d), d)",
+    "diagram": null,
+    "options": [
+      "True == 1 == 1.0 and all three share the same hash value, so later assignments overwrite the value while keeping key True",
+      "Python dictionaries only accept string keys and silently discard numeric keys",
+      "True is converted to a string before hashing",
+      "Only the first key-value pair is stored; later duplicate keys are ignored"
+    ],
+    "answerIndex": 0,
+    "explanation": "In Python `bool` subclasses `int`, so `True == 1 == 1.0` and `hash(True) == hash(1) == hash(1.0)`. Dictionaries treat equal keys with equal hashes as the same slot, updating the value to `'float'` while retaining the original key `True`."
+  },
+  {
+    "id": "py-10",
+    "unit": "Unit 2: Functions, Scope & Closures",
+    "topic": "Decorators & functools.wraps",
+    "type": "why",
+    "question": "Why is `@functools.wraps(fn)` recommended inside a custom decorator's wrapper function?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "It preserves the wrapped function's metadata (`__name__`, `__doc__`, signature) for debugging and introspection",
+      "It caches the return values of the decorated function automatically",
+      "Without it, Python raises a SyntaxError when applying two decorators",
+      "It forces the wrapper function to run asynchronously"
+    ],
+    "answerIndex": 0,
+    "explanation": "Without `@functools.wraps(fn)`, inspecting `my_func.__name__` or `help(my_func)` reports `'wrapper'` and loses the original docstring and `__wrapped__` reference."
+  },
+  {
+    "id": "py-11",
+    "unit": "Unit 3: Iterators, Generators & Functional Tools",
+    "topic": "Iterator Protocol (__iter__ and __next__)",
+    "type": "wrong-statement",
+    "question": "Find the WRONG statement about iterables and iterators in Python.",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "Every iterable is also an iterator and implements `__next__`",
+      "Calling `iter()` on an iterator returns itself",
+      "A `for` loop stops cleanly when `__next__` raises `StopIteration`",
+      "A list is an iterable that creates a fresh list iterator each time `iter(my_list)` is called"
+    ],
+    "answerIndex": 0,
+    "explanation": "An iterable (like `list` or `str`) implements `__iter__`, NOT `__next__`. Every iterator is an iterable, but not every iterable is an iterator."
+  },
+  {
+    "id": "py-12",
+    "unit": "Unit 5: Exceptions, Context Managers & Concurrency",
+    "topic": "Context Managers (with statement & __enter__/__exit__)",
+    "type": "conceptual",
+    "question": "In a custom context manager, what happens if `__exit__(self, exc_type, exc_val, tb)` returns `True` when an exception was raised inside the `with` block?",
+    "code": null,
+    "diagram": null,
+    "options": [
+      "The exception is suppressed and execution continues normally after the `with` block",
+      "The exception is re-raised with a doubled stack trace",
+      "The `with` block is automatically retried from the beginning",
+      "Python immediately terminates the interpreter"
+    ],
+    "answerIndex": 0,
+    "explanation": "Returning a truthy value from `__exit__` signals to Python that the context manager handled the exception, suppressing propagation; returning `False` or `None` lets the exception propagate normally."
+  }
+]
