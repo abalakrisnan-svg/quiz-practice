@@ -1733,6 +1733,110 @@ function handleSaveSuggestedTopics() {
 }
 
 /* --- AI Feature B: Generate Fresh Quiz Questions (Batched in groups of 10) --- */
+function convertLatexMathExpression(expr) {
+  let out = String(expr || "");
+
+  // Fractions: \frac{a}{b} -> a/b (parenthesize compound numerator/denominator)
+  out = out.replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, (_, num, den) => {
+    const n = num.trim();
+    const d = den.trim();
+    const nFmt = /[+\-\s]/.test(n) ? `(${n})` : n;
+    const dFmt = /[+\-\s*/]/.test(d) ? `(${d})` : d;
+    return `${nFmt}/${dFmt}`;
+  });
+
+  // Square roots: \sqrt{x} -> sqrt(x)
+  out = out.replace(/\\sqrt\s*\{([^{}]+)\}/g, (_, inner) => `sqrt(${inner.trim()})`);
+
+  // Text/font wrappers: \text{...}, \mathrm{...}, \mathbf{...}, etc.
+  out = out.replace(
+    /\\(?:text|textrm|textbf|textit|texttt|mathrm|mathbf|mathit|mathtt|mathsf|mathcal|operatorname)\s*\{([^{}]*)\}/g,
+    "$1"
+  );
+
+  // Remove \left and \right sizing directives
+  out = out.replace(/\\(?:left|right)(?![a-zA-Z])/g, "");
+
+  // Common LaTeX symbols and operators
+  const symbolMap = [
+    [/\\leq(?![a-zA-Z])|\\le(?![a-zA-Z])/g, "<="],
+    [/\\geq(?![a-zA-Z])|\\ge(?![a-zA-Z])/g, ">="],
+    [/\\neq(?![a-zA-Z])|\\ne(?![a-zA-Z])/g, "!="],
+    [/\\approx(?![a-zA-Z])/g, "≈"],
+    [/\\equiv(?![a-zA-Z])/g, "≡"],
+    [/\\times(?![a-zA-Z])/g, "×"],
+    [/\\cdot(?![a-zA-Z])/g, "·"],
+    [/\\div(?![a-zA-Z])/g, "/"],
+    [/\\pm(?![a-zA-Z])/g, "±"],
+    [/\\rightarrow(?![a-zA-Z])|\\to(?![a-zA-Z])/g, "->"],
+    [/\\leftarrow(?![a-zA-Z])/g, "<-"],
+    [/\\Rightarrow(?![a-zA-Z])/g, "=>"],
+    [/\\leftrightarrow(?![a-zA-Z])/g, "<->"],
+    [/\\infty(?![a-zA-Z])/g, "infinity"],
+    [/\\notin(?![a-zA-Z])/g, "not in"],
+    [/\\in(?![a-zA-Z])/g, "in"],
+    [/\\subseteq(?![a-zA-Z])/g, "⊆"],
+    [/\\subset(?![a-zA-Z])/g, "⊂"],
+    [/\\cup(?![a-zA-Z])/g, "∪"],
+    [/\\cap(?![a-zA-Z])/g, "∩"],
+    [/\\emptyset(?![a-zA-Z])/g, "empty set"],
+    [/\\land(?![a-zA-Z])/g, "AND"],
+    [/\\lor(?![a-zA-Z])/g, "OR"],
+    [/\\lnot(?![a-zA-Z])|\\neg(?![a-zA-Z])/g, "NOT"],
+    [/\\forall(?![a-zA-Z])/g, "for all"],
+    [/\\exists(?![a-zA-Z])/g, "exists"],
+    [/\\(log|ln|lg|min|max|sin|cos|tan|mod|bmod)(?![a-zA-Z])/g, "$1"],
+    [/\\(Theta|Omega|Sigma|Delta|Lambda|Phi|Psi|Pi|alpha|beta|gamma|delta|epsilon|varepsilon|theta|lambda|mu|pi|sigma|tau|phi|omega)(?![a-zA-Z])/g, "$1"]
+  ];
+  for (const [pattern, replacement] of symbolMap) {
+    out = out.replace(pattern, replacement);
+  }
+
+  // Simplify ^{...} and _{...}
+  out = out.replace(/\^\{([^{}]+)\}/g, (_, exp) => {
+    const t = exp.trim();
+    return /^[a-zA-Z0-9]+$/.test(t) ? `^${t}` : `^(${t})`;
+  });
+  out = out.replace(/_\{([^{}]+)\}/g, (_, sub) => {
+    const t = sub.trim();
+    return /^[a-zA-Z0-9]+$/.test(t) ? `_${t}` : `_(${t})`;
+  });
+
+  // LaTeX spacing commands and escaped characters
+  out = out.replace(/\\(?:quad|qquad|,|;|!|:|\s)/g, " ");
+  out = out.replace(/\\([_%&{}#$])/g, "$1");
+
+  return out.replace(/\s{2,}/g, " ").trim();
+}
+
+/**
+ * Strips LaTeX dollar-sign math delimiters ($...$, $$...$$, \(...\), \[...\])
+ * and converts math expressions into readable plain text.
+ */
+function cleanAiMathText(text) {
+  if (typeof text !== "string" || !text) return "";
+  let result = text;
+
+  // Display math: $$...$$ and \[...\]
+  result = result.replace(/\$\$([\s\S]+?)\$\$/g, (_, inner) => convertLatexMathExpression(inner));
+  result = result.replace(/\\\[([\s\S]+?)\\\]/g, (_, inner) => convertLatexMathExpression(inner));
+
+  // Inline math: \(...\)
+  result = result.replace(/\\\(([\s\S]+?)\\\)/g, (_, inner) => convertLatexMathExpression(inner));
+
+  // Inline math: $...$ (avoid matching currency like "$5 and $10")
+  result = result.replace(/(?<!\\)\$([^$\n]+?)(?<!\\)\$/g, (match, inner) => {
+    if (/^\s|\s$/.test(inner)) return match;
+    if (/^\d+(?:\.\d+)?\s+[a-zA-Z]/.test(inner)) return match;
+    return convertLatexMathExpression(inner);
+  });
+
+  // Unescape any remaining \$
+  result = result.replace(/\\\$/g, "$");
+
+  return result.trim();
+}
+
 function validateGeneratedQuestions(rawData, fallbackTopic, maxItems) {
   if (!Array.isArray(rawData) || rawData.length === 0) {
     throw new Error("Invalid JSON from Gemini: expected a non-empty array of questions.");
@@ -1743,10 +1847,10 @@ function validateGeneratedQuestions(rawData, fallbackTopic, maxItems) {
 
   for (const item of rawData) {
     if (!item || typeof item !== "object") continue;
-    const question = typeof item.question === "string" ? item.question.trim() : "";
-    const explanation = typeof item.explanation === "string" ? item.explanation.trim() : "";
+    const question = typeof item.question === "string" ? cleanAiMathText(item.question) : "";
+    const explanation = typeof item.explanation === "string" ? cleanAiMathText(item.explanation) : "";
     const options = Array.isArray(item.options)
-      ? item.options.map((o) => (typeof o === "string" ? o.trim() : "")).filter(Boolean)
+      ? item.options.map((o) => (typeof o === "string" ? cleanAiMathText(o) : "")).filter(Boolean)
       : [];
     const answerIndex = Number.isInteger(item.answerIndex) ? item.answerIndex : -1;
 
@@ -1845,6 +1949,7 @@ Requirements:
   5. "why" (design rationale)
   6. "wrong-statement" ("Find the WRONG statement...")
 - Every question MUST be unique with exactly 1 correct answer, 3 plausible distractors, and a concise explanation.
+- Do not use LaTeX or dollar signs; write maths in plain text.
 - Return ONLY a valid JSON array of ${batchSize} items matching:
 {
   "question": "string",
